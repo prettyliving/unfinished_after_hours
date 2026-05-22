@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toolkits — Unfinished, After Hours</title>
+  <meta name="description" content="Your digital toolkits. Read inline or download. Built for burnout, deadlines, and the flat days.">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="js/mobile-nav.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--warm-white); color: var(--text); min-height: 100vh; }
+    .app-layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+
+    /* ── Sidebar ── */
+    aside { background: var(--plum); padding: 2rem 1.5rem; display: flex; flex-direction: column; gap: 2rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .aside-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 500; color: rgba(250,247,242,.85); text-decoration: none; line-height: 1.3; }
+    .nav-section { display: flex; flex-direction: column; gap: .3rem; }
+    .nav-section-label { font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(250,247,242,.3); padding: .5rem .6rem .3rem; font-weight: 500; }
+    .nav-link { display: flex; align-items: center; gap: .7rem; padding: .6rem .8rem; border-radius: 8px; font-size: .85rem; color: rgba(250,247,242,.6); text-decoration: none; transition: background .2s, color .2s; font-weight: 300; }
+    .nav-link:hover  { background: rgba(255,255,255,.08); color: rgba(250,247,242,.9); }
+    .nav-link.active { background: rgba(255,255,255,.12); color: rgba(250,247,242,1); font-weight: 400; }
+    .nav-link svg { opacity: .7; flex-shrink: 0; }
+    .nav-link.active svg { opacity: 1; }
+    .nav-link.upgrade-link { color: rgba(232,112,90,.8); border: 1px solid rgba(232,112,90,.2); background: rgba(232,112,90,.07); margin-top: .4rem; }
+    .nav-link.upgrade-link:hover { background: rgba(232,112,90,.14); color: rgba(232,112,90,1); }
+    .aside-bottom { margin-top: auto; display: flex; flex-direction: column; gap: .35rem; }
+    .signout-btn { display: block; width: 100%; text-align: left; padding: .45rem .9rem; font-family: 'DM Sans', sans-serif; font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(250,247,242,.28); background: none; border: none; cursor: pointer; border-radius: 8px; transition: color .2s, background .2s; }
+    .signout-btn:hover { color: rgba(250,247,242,.6); background: rgba(255,255,255,.06); }
+    .profile-pill { display: flex; align-items: center; gap: .7rem; padding: .7rem .8rem; border-radius: 10px; background: rgba(255,255,255,.07); }
+    .profile-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--coral); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 500; color: #fff; flex-shrink: 0; }
+    .profile-name { font-size: .82rem; color: rgba(250,247,242,.75); font-weight: 300; }
+    .profile-tag  { font-size: .68rem; color: rgba(250,247,242,.4); letter-spacing: .04em; }
+
+    /* ── Main ── */
+    .page-main { overflow-y: auto; }
+    .page-wrap { max-width: 860px; margin: 0 auto; padding: 3.5rem 5vw 8rem; }
+    .page-header { margin-bottom: 3rem; }
+    .eyebrow { font-size: .65rem; letter-spacing: .16em; text-transform: uppercase; color: var(--coral); font-weight: 500; margin-bottom: .7rem; opacity: .9; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 300; color: var(--plum); margin-bottom: .45rem; line-height: 1.15; }
+    .page-sub { font-size: .92rem; color: var(--muted); font-weight: 300; line-height: 1.6; }
+
+    /* ── Toolkit Card ── */
+    .toolkit-card {
+      background: var(--cream);
+      border: 1.5px solid rgba(59,31,58,.09);
+      border-radius: 20px;
+      margin-bottom: 2rem;
+      overflow: hidden;
+      position: relative;
+      transition: box-shadow .2s;
+    }
+    .toolkit-card:hover { box-shadow: 0 8px 32px rgba(59,31,58,.08); }
+
+    /* Kit header */
+    .kit-header {
+      padding: 2rem 2.2rem 1.6rem;
+      display: flex; align-items: flex-start; gap: 1.4rem;
+      border-bottom: 1px solid rgba(59,31,58,.07);
+    }
+    .kit-glyph {
+      width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+      background: color-mix(in srgb, var(--coral) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--coral) 25%, transparent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--coral);
+    }
+    .kit-meta { flex: 1; min-width: 0; }
+    .kit-eyebrow { font-size: .63rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: .4rem; }
+    .kit-name { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 400; color: var(--plum); margin-bottom: .3rem; line-height: 1.2; }
+    .kit-quote { font-size: .84rem; color: var(--text-soft); font-weight: 300; line-height: 1.65; font-style: italic; margin-bottom: .55rem; }
+    .kit-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .kit-tag { font-size: .7rem; letter-spacing: .04em; padding: .2rem .6rem; border-radius: 100px; background: rgba(59,31,58,.06); color: var(--text-soft); font-weight: 400; }
+
+    .kit-actions { display: flex; flex-direction: column; gap: .5rem; align-items: flex-end; flex-shrink: 0; }
+    .kit-btn-download {
+      display: flex; align-items: center; gap: .45rem;
+      padding: .5rem 1.1rem; border-radius: 100px;
+      background: var(--plum); color: rgba(250,247,242,.9);
+      font-family: 'DM Sans', sans-serif; font-size: .78rem; font-weight: 400;
+      text-decoration: none; letter-spacing: .03em;
+      transition: opacity .18s, transform .15s; white-space: nowrap;
+    }
+    .kit-btn-download:hover { opacity: .85; transform: translateY(-1px); }
+    .kit-btn-save {
+      display: flex; align-items: center; gap: .45rem;
+      padding: .45rem 1rem; border-radius: 100px;
+      background: transparent; border: 1.5px solid rgba(59,31,58,.18);
+      color: var(--text-soft); font-family: 'DM Sans', sans-serif;
+      font-size: .78rem; font-weight: 400; cursor: pointer;
+      transition: all .18s; white-space: nowrap;
+    }
+    .kit-btn-save:hover { border-color: var(--coral); color: var(--coral); }
+    .kit-btn-save.saved { background: color-mix(in srgb, var(--coral) 10%, transparent); border-color: var(--coral); color: var(--coral); }
+
+    /* Kit tabs */
+    .kit-tabs-bar {
+      display: flex; gap: 0; border-bottom: 1px solid rgba(59,31,58,.07);
+      padding: 0 2.2rem;
+    }
+    .kit-tab {
+      padding: .85rem 1.2rem; font-family: 'DM Sans', sans-serif; font-size: .78rem;
+      font-weight: 400; color: var(--muted); background: none; border: none;
+      cursor: pointer; position: relative; transition: color .18s; letter-spacing: .03em;
+    }
+    .kit-tab::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: var(--coral); opacity: 0; transition: opacity .18s; }
+    .kit-tab:hover { color: var(--text-soft); }
+    .kit-tab.active { color: var(--plum); font-weight: 500; }
+    .kit-tab.active::after { opacity: 1; }
+
+    /* Kit panel */
+    .kit-panel { display: none; padding: 1.8rem 2.2rem 2rem; }
+    .kit-panel.active { display: block; }
+
+    /* Exercises */
+    .exercise-list { display: flex; flex-direction: column; gap: 1.1rem; }
+    .exercise-item {
+      border: 1px solid rgba(59,31,58,.08); border-radius: 14px;
+      overflow: hidden; background: var(--warm-white);
+    }
+    .exercise-toggle {
+      width: 100%; display: flex; align-items: center; gap: .9rem;
+      padding: 1.1rem 1.3rem; background: none; border: none; cursor: pointer;
+      text-align: left; transition: background .15s;
+    }
+    .exercise-toggle:hover { background: rgba(59,31,58,.03); }
+    .exercise-num {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: color-mix(in srgb, var(--coral) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--coral) 25%, transparent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; font-weight: 600; color: var(--coral);
+    }
+    .exercise-title-wrap { flex: 1; }
+    .exercise-name { font-size: .9rem; font-weight: 500; color: var(--plum); display: block; }
+    .exercise-preview { font-size: .78rem; color: var(--muted); font-weight: 300; }
+    .exercise-chevron { color: var(--muted); flex-shrink: 0; transition: transform .22s; }
+    .exercise-item.open .exercise-chevron { transform: rotate(180deg); }
+    .exercise-body { display: none; padding: 0 1.3rem 1.3rem; }
+    .exercise-item.open .exercise-body { display: block; }
+    .exercise-steps { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+    .exercise-steps li {
+      display: flex; align-items: flex-start; gap: .75rem;
+      font-size: .86rem; color: var(--text-soft); font-weight: 300; line-height: 1.6;
+    }
+    .step-dot {
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; margin-top: .1rem;
+      background: rgba(59,31,58,.06); border: 1px solid rgba(59,31,58,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .65rem; font-weight: 600; color: var(--muted);
+    }
+
+    /* Journal Prompts */
+    .prompts-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: .75rem; }
+    .prompt-card {
+      background: var(--warm-white); border: 1px solid rgba(59,31,58,.08);
+      border-radius: 12px; padding: 1.1rem 1.2rem;
+      font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 300;
+      color: var(--text-soft); line-height: 1.7; font-style: italic;
+      transition: border-color .18s, transform .15s;
+      cursor: default;
+    }
+    .prompt-card:hover { border-color: rgba(59,31,58,.18); transform: translateY(-1px); }
+
+    /* Reset Plan */
+    .reset-intro { font-size: .86rem; color: var(--muted); font-weight: 300; line-height: 1.7; margin-bottom: 1.4rem; font-style: italic; }
+    .reset-steps { display: flex; flex-direction: column; gap: .8rem; }
+    .reset-step {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 1.2rem; border-radius: 12px;
+      background: var(--warm-white); border: 1px solid rgba(59,31,58,.07);
+    }
+    .reset-step-num {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300;
+      color: var(--coral); flex-shrink: 0; line-height: 1; min-width: 1.4rem; text-align: center;
+    }
+    .reset-step-text { font-size: .86rem; color: var(--text-soft); font-weight: 300; line-height: 1.65; }
+    .reset-step-text strong { color: var(--plum); font-weight: 500; }
+
+    /* Lock overlay */
+    .kit-lock {
+      display: none;
+      position: absolute; inset: 0; z-index: 5;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--warm-white) 0%, transparent) 0%, color-mix(in srgb, var(--cream) 95%, transparent) 40%);
+      text-align: center; padding: 2rem;
+      padding-top: 6rem;
+    }
+    .kit-lock.show { display: flex; }
+    .lock-icon { font-size: 1.6rem; margin-bottom: .2rem; }
+    .lock-price {
+      font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 300;
+      color: var(--plum); line-height: 1;
+    }
+    .lock-note { font-size: .84rem; color: var(--muted); font-weight: 300; margin-bottom: .4rem; }
+    .lock-btn {
+      display: inline-block; background: var(--coral); color: #fff;
+      border-radius: 100px; padding: .65rem 1.6rem;
+      font-family: 'DM Sans', sans-serif; font-size: .84rem; font-weight: 500;
+      letter-spacing: .04em; text-decoration: none; transition: opacity .18s, transform .15s;
+    }
+    .lock-btn:hover { opacity: .88; transform: translateY(-1px); }
+    .lock-or { font-size: .78rem; color: var(--muted); }
+    .lock-plus-link { font-size: .82rem; color: var(--coral); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Blur effect on locked cards */
+    .kit-lock.show ~ .kit-tabs-bar,
+    .kit-lock.show ~ .kit-panel,
+    .kit-blurred { filter: blur(3px); pointer-events: none; user-select: none; }
+
+    @media (max-width: 900px) { .app-layout { grid-template-columns: 1fr; } aside { display: none; } }
+    @media (max-width: 640px) { .kit-header { flex-direction: column; } .kit-actions { flex-direction: row; align-self: stretch; } .prompts-grid { grid-template-columns: 1fr; } .kit-tab { padding: .75rem .8rem; } }
+  </style>
+</head>
+<body>
+<div class="app-layout">
+  <aside id="sidebar">
+    <a class="aside-logo" href="index.html">Unfinished,<br>After Hours</a>
+    <div class="nav-section">
+      <div class="nav-section-label">Main</div>
+      <a class="nav-link" href="dashboard.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
+      <a class="nav-link" href="conversation.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Have a Conversation</a>
+      <a class="nav-link" href="resets.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Resets</a>
+      <a class="nav-link" href="atmosphere.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Atmosphere</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Tools</div>
+      <a class="nav-link" href="todo.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Soft To-Do</a>
+      <a class="nav-link" href="journal.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Journal Space</a>
+      <a class="nav-link" href="letters.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Unsent Letters</a>
+      <a class="nav-link active" href="toolkits.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Toolkits</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Account</div>
+      <a class="nav-link upgrade-link" id="upgrade-nav-link" href="upgrade.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>After Hours+</a>
+      <a class="nav-link" href="profile.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My Profile</a>
+    </div>
+    <div class="aside-bottom">
+      <button class="signout-btn" id="signout-btn">Sign out</button>
+      <div class="profile-pill">
+        <div class="profile-avatar" id="profile-avatar">?</div>
+        <div><div class="profile-name" id="profile-name">You</div><div class="profile-tag" id="profile-tag">—</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="page-main">
+    <div class="page-wrap">
+      <div class="page-header">
+        <p class="eyebrow">Resources</p>
+        <h1 class="page-title">Your Toolkits</h1>
+        <p class="page-sub">Read inline, work through the exercises, or download the PDF. Use what you need, when you need it.</p>
+      </div>
+
+      <!-- ══════════════════════════════════════════
+           TOOLKIT 1 — Productivity Guilt Survival Kit
+      ═══════════════════════════════════════════════ -->
+      <div class="toolkit-card" id="card-guilt">
+        <div class="kit-lock" id="lock-guilt">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-price">$7</div>
+          <div class="lock-note">One-time · yours to keep</div>
+          <a class="lock-btn" href="kit-guilt.html">Get this toolkit →</a>
+          <div class="lock-or">or</div>
+          <a class="lock-plus-link" href="upgrade.html">Unlock all 3 with After Hours+ →</a>
+        </div>
+
+        <div class="kit-header">
+          <div class="kit-glyph">✦</div>
+          <div class="kit-meta">
+            <div class="kit-eyebrow">Digital Toolkit · $7</div>
+            <h2 class="kit-name">Productivity Guilt Survival Kit</h2>
+            <p class="kit-quote">"You are not a machine that slipped into standby. You are a person who needs rest."</p>
+            <div class="kit-tags">
+              <span class="kit-tag">6 exercises</span>
+              <span class="kit-tag">10 journal prompts</span>
+              <span class="kit-tag">Soft reset plan</span>
+            </div>
+          </div>
+          <div class="kit-actions">
+            <a class="kit-btn-download" href="Toolkit_1_Productivity_Guilt_Survival_Kit.pdf" download>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PDF
+            </a>
+            <button class="kit-btn-save" id="save-guilt" onclick="toggleSave('guilt')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span id="save-guilt-label">Save to Library</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="kit-tabs-bar">
+          <button class="kit-tab active" onclick="switchTab('guilt','exercises')">Exercises</button>
+          <button class="kit-tab" onclick="switchTab('guilt','prompts')">Journal Prompts</button>
+          <button class="kit-tab" onclick="switchTab('guilt','reset')">Reset Plan</button>
+        </div>
+
+        <div class="kit-panel active" id="guilt-exercises">
+          <div class="exercise-list">
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">1</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Name the guilt without arguing with it</span>
+                  <span class="exercise-preview">Productivity guilt is loud and fast. This exercise slows it down.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Write the guilt thought exactly as it appears. Don't paraphrase. Don't soften it.</li>
+                  <li><div class="step-dot">2</div>Read it back. Does it sound like something a friend would say to you?</li>
+                  <li><div class="step-dot">3</div>Write one sentence that's simply true — not reassuring, just accurate. (e.g. "I sat still for 20 minutes. That happened.")</li>
+                  <li><div class="step-dot">4</div>Stop there. You don't need to resolve it.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">2</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Separate output from worth</span>
+                  <span class="exercise-preview">This exercise doesn't argue with the equation — it interrupts it.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>List 3 things you did this week that had nothing to do with output. They don't have to be meaningful. (Ate something. Looked out a window. Existed.)</li>
+                  <li><div class="step-dot">2</div>For each one, write: "This counts." That's it.</li>
+                  <li><div class="step-dot">3</div>Notice if you want to qualify it. Notice it — and don't.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">3</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Find where the pressure is coming from</span>
+                  <span class="exercise-preview">Guilt feels internal but it often isn't.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Finish this sentence: "I feel like I'm not doing enough because _______."</li>
+                  <li><div class="step-dot">2</div>Ask: whose voice is that? A parent? A workplace culture? Social media?</li>
+                  <li><div class="step-dot">3</div>Write: "That voice belongs to _______. It is not the whole truth."</li>
+                  <li><div class="step-dot">4</div>You don't have to agree with yourself. Just write it.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">4</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Define "enough" for today — right now</span>
+                  <span class="exercise-preview">The finish line keeps moving because it's never been defined.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Write: "Today, enough would be _______." Keep it small. One thing.</li>
+                  <li><div class="step-dot">2</div>If you do that one thing, the day counts.</li>
+                  <li><div class="step-dot">3</div>Tape it to something or set it as a note on your phone.</li>
+                  <li><div class="step-dot">4</div>At the end of the day, look at it. Did you do it? Then it was enough. Even if you did nothing else.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">5</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Rest without earning it</span>
+                  <span class="exercise-preview">Most people believe that rest has to be deserved. It doesn't.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Choose one form of rest you've been denying yourself. (A nap. A walk. Doing nothing.)</li>
+                  <li><div class="step-dot">2</div>Before you do it, say or write: "I'm doing this because I'm a person who needs rest. Not because I earned it."</li>
+                  <li><div class="step-dot">3</div>Do the rest.</li>
+                  <li><div class="step-dot">4</div>After: resist the urge to justify it. It needed no justification.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">6</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Write a permission slip</span>
+                  <span class="exercise-preview">You are allowed to write yourself permissions. They're more powerful than you think.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Write: "I give myself permission to _______ without guilt."</li>
+                  <li><div class="step-dot">2</div>Fill it in with something specific. (Rest. Ask for help. Do less. Say no.)</li>
+                  <li><div class="step-dot">3</div>Sign it. Date it.</li>
+                  <li><div class="step-dot">4</div>Keep it. Come back to it when the guilt returns.</li>
+                </ol>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="kit-panel" id="guilt-prompts">
+          <div class="prompts-grid">
+            <div class="prompt-card">"What am I afraid will happen if I stop?"</div>
+            <div class="prompt-card">"What would I tell a friend who felt guilty for resting?"</div>
+            <div class="prompt-card">"When did I first learn that being busy meant being worthy?"</div>
+            <div class="prompt-card">"What is the cost of the pace I'm keeping?"</div>
+            <div class="prompt-card">"What would a good day look like if no one was watching?"</div>
+            <div class="prompt-card">"Is there anything I'm actually proud of this week, even if it seems small?"</div>
+            <div class="prompt-card">"What would I do with tomorrow if productivity didn't count?"</div>
+            <div class="prompt-card">"Who benefits from me feeling like I'm never enough?"</div>
+            <div class="prompt-card">"What does rest feel like in my body, before the guilt arrives?"</div>
+            <div class="prompt-card">"What would I do differently if I fully believed I was already enough?"</div>
+          </div>
+        </div>
+
+        <div class="kit-panel" id="guilt-reset">
+          <p class="reset-intro">This is not a challenge. There is no timer. It's a sequence you can follow when you don't know where else to start.</p>
+          <div class="reset-steps">
+            <div class="reset-step"><div class="reset-step-num">1</div><div class="reset-step-text"><strong>Acknowledge the feeling</strong> without trying to fix it. Say it aloud or write it down: "I feel guilty for not doing more." You don't have to argue with it.</div></div>
+            <div class="reset-step"><div class="reset-step-num">2</div><div class="reset-step-text"><strong>Set the smallest possible task.</strong> Not the most important — the easiest. Something you could do lying down, if you had to.</div></div>
+            <div class="reset-step"><div class="reset-step-num">3</div><div class="reset-step-text"><strong>Do only that.</strong> If you do more, that's fine. If you don't, that's also fine.</div></div>
+            <div class="reset-step"><div class="reset-step-num">4</div><div class="reset-step-text"><strong>Take a deliberate pause.</strong> 5 minutes. No screen. Stare at a wall. Let your brain be bored.</div></div>
+            <div class="reset-step"><div class="reset-step-num">5</div><div class="reset-step-text"><strong>Check in.</strong> Are you actually tired, or does the guilt just feel like tiredness? They are not the same thing.</div></div>
+            <div class="reset-step"><div class="reset-step-num">6</div><div class="reset-step-text"><strong>Choose one thing</strong> that has nothing to do with productivity. Do it without apologising.</div></div>
+            <div class="reset-step"><div class="reset-step-num">7</div><div class="reset-step-text"><strong>End the day</strong> by noting one thing that went okay — not one thing you achieved.</div></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           TOOLKIT 2 — Deadline Season Mode
+      ═══════════════════════════════════════════════ -->
+      <div class="toolkit-card" id="card-deadline">
+        <div class="kit-lock" id="lock-deadline">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-price">$10</div>
+          <div class="lock-note">One-time · yours to keep</div>
+          <a class="lock-btn" href="kit-deadline.html">Get this toolkit →</a>
+          <div class="lock-or">or</div>
+          <a class="lock-plus-link" href="upgrade.html">Unlock all 3 with After Hours+ →</a>
+        </div>
+
+        <div class="kit-header">
+          <div class="kit-glyph">◈</div>
+          <div class="kit-meta">
+            <div class="kit-eyebrow">Digital Toolkit · $10</div>
+            <h2 class="kit-name">Deadline Season Mode</h2>
+            <p class="kit-quote">"Being behind doesn't mean you're failing. It means you're human in an inhuman situation."</p>
+            <div class="kit-tags">
+              <span class="kit-tag">7 exercises</span>
+              <span class="kit-tag">10 journal prompts</span>
+              <span class="kit-tag">Triage reset plan</span>
+            </div>
+          </div>
+          <div class="kit-actions">
+            <a class="kit-btn-download" href="Toolkit_2_Deadline_Season_Mode.pdf" download>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PDF
+            </a>
+            <button class="kit-btn-save" id="save-deadline" onclick="toggleSave('deadline')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span id="save-deadline-label">Save to Library</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="kit-tabs-bar">
+          <button class="kit-tab active" onclick="switchTab('deadline','exercises')">Exercises</button>
+          <button class="kit-tab" onclick="switchTab('deadline','prompts')">Journal Prompts</button>
+          <button class="kit-tab" onclick="switchTab('deadline','reset')">Reset Plan</button>
+        </div>
+
+        <div class="kit-panel active" id="deadline-exercises">
+          <div class="exercise-list">
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">1</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Do the triage, not the panic</span>
+                  <span class="exercise-preview">When everything feels urgent, nothing gets done.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Write down everything that is due. Don't organise it yet — just get it out.</li>
+                  <li><div class="step-dot">2</div>Circle the one thing with the hardest deadline. Not the most important — the one with the least time.</li>
+                  <li><div class="step-dot">3</div>Draw a box around everything that can wait 24 hours. Even if it feels like it can't.</li>
+                  <li><div class="step-dot">4</div>Work only on the circled item until it's done or you've hit your limit for the day.</li>
+                  <li><div class="step-dot">5</div>The boxed items will still be there. They haven't disappeared.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">2</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Reset your relationship with the next two hours</span>
+                  <span class="exercise-preview">Deadline brain catastrophises. This exercise shrinks the horizon.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Ask: what's the most I could realistically do in the next two hours?</li>
+                  <li><div class="step-dot">2</div>Write it as an action, not a goal. ("Draft the intro" not "write the essay")</li>
+                  <li><div class="step-dot">3</div>Set a timer for 90 minutes. Work only on that.</li>
+                  <li><div class="step-dot">4</div>At the 90-minute mark, stop — even if you haven't finished.</li>
+                  <li><div class="step-dot">5</div>Take 30 minutes. Eat something. Move.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">3</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Name what's making it harder</span>
+                  <span class="exercise-preview">Deadline paralysis is rarely just about the deadline.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Write: "What's making this harder than it needs to be?"</li>
+                  <li><div class="step-dot">2</div>Be specific. (Fear of judgement. Exhaustion. A conversation you're avoiding. The work itself feeling meaningless.)</li>
+                  <li><div class="step-dot">3</div>Ask: can any of these be addressed right now? Even partially?</li>
+                  <li><div class="step-dot">4</div>If not — acknowledge them. Sometimes naming the obstacle is enough to stop it taking up so much space.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">4</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Micro-rest without guilt</span>
+                  <span class="exercise-preview">Sustained focus without breaks produces worse work.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Choose a rest that takes under 10 minutes. (Walk to a different room. Lie on the floor. Make tea slowly.)</li>
+                  <li><div class="step-dot">2</div>Before you do it, say: "This is part of working." Not a reward. Not a break. Part of the process.</li>
+                  <li><div class="step-dot">3</div>Set a timer so the rest has a container. It's easier to rest when you know it ends.</li>
+                  <li><div class="step-dot">4</div>Return without self-commentary.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">5</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Separate "done enough" from "done perfectly"</span>
+                  <span class="exercise-preview">Perfectionism and deadline season are incompatible.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>For the thing you're working on, ask: what would "done enough" look like?</li>
+                  <li><div class="step-dot">2</div>Not ideal. Not impressive. Just: submitted, sent, handed in.</li>
+                  <li><div class="step-dot">3</div>Write that version down as a goal. That is now the target.</li>
+                  <li><div class="step-dot">4</div>Anything above that is extra. It may or may not be possible.</li>
+                  <li><div class="step-dot">5</div>Remind yourself: a submitted imperfect thing always beats a perfect unsubmitted one.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">6</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Find the body in the deadline</span>
+                  <span class="exercise-preview">Deadline stress lives in the body. Ignoring the body makes the deadline harder.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Notice where you're holding tension right now. Jaw? Shoulders? Stomach?</li>
+                  <li><div class="step-dot">2</div>Name it. "My jaw is clenched."</li>
+                  <li><div class="step-dot">3</div>Release it consciously. Unclench your jaw. Drop your shoulders.</li>
+                  <li><div class="step-dot">4</div>Take three slow breaths — not for calm, just for oxygen.</li>
+                  <li><div class="step-dot">5</div>Return to work. Repeat this every hour.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">7</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Write a one-sentence intention for today</span>
+                  <span class="exercise-preview">Not a goal. Not a plan. Just something to orient around.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Complete this: "Today I am trying to _______."</li>
+                  <li><div class="step-dot">2</div>Keep it to one sentence. Keep it honest. ("Get through the day." is a completely valid intention.)</li>
+                  <li><div class="step-dot">3</div>Put it somewhere visible.</li>
+                  <li><div class="step-dot">4</div>At the end of the day, check in with it — not to grade yourself, just to see where you landed.</li>
+                </ol>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="kit-panel" id="deadline-prompts">
+          <div class="prompts-grid">
+            <div class="prompt-card">"What would I need to feel okay about today — not good, just okay?"</div>
+            <div class="prompt-card">"What am I most afraid won't get done, and what would actually happen if it didn't?"</div>
+            <div class="prompt-card">"What's the difference between 'behind' and 'in progress'?"</div>
+            <div class="prompt-card">"When did I last feel on top of things? What was different then?"</div>
+            <div class="prompt-card">"What's one thing I'm not giving myself credit for right now?"</div>
+            <div class="prompt-card">"If a friend described their week the way mine has been, what would I say to them?"</div>
+            <div class="prompt-card">"What's the most reasonable version of the next 48 hours?"</div>
+            <div class="prompt-card">"What am I avoiding, and why?"</div>
+            <div class="prompt-card">"What would I do after this is over, if I actually let myself rest?"</div>
+            <div class="prompt-card">"What does 'good enough' mean to me right now — not in general, just today?"</div>
+          </div>
+        </div>
+
+        <div class="kit-panel" id="deadline-reset">
+          <p class="reset-intro">Use this when you've hit a wall. Not a productivity sprint — a way to get from stuck to moving.</p>
+          <div class="reset-steps">
+            <div class="reset-step"><div class="reset-step-num">1</div><div class="reset-step-text"><strong>Stop what you're doing.</strong> You're not losing momentum — you've already lost it. Stopping is the first step to restarting.</div></div>
+            <div class="reset-step"><div class="reset-step-num">2</div><div class="reset-step-text"><strong>Get a glass of water.</strong> This is not a metaphor. Hydration affects cognition.</div></div>
+            <div class="reset-step"><div class="reset-step-num">3</div><div class="reset-step-text"><strong>Write down the one next action</strong> — not the whole task, just the next physical thing. "Open the document." "Send the email." "Read the first paragraph."</div></div>
+            <div class="reset-step"><div class="reset-step-num">4</div><div class="reset-step-text"><strong>Do only that one thing.</strong> Then write the next one.</div></div>
+            <div class="reset-step"><div class="reset-step-num">5</div><div class="reset-step-text"><strong>Take a real break</strong> at some point in the next 3 hours. Non-negotiable. 10 minutes minimum. Screen off.</div></div>
+            <div class="reset-step"><div class="reset-step-num">6</div><div class="reset-step-text"><strong>At the end of the work session,</strong> note what you did — not what you didn't do.</div></div>
+            <div class="reset-step"><div class="reset-step-num">7</div><div class="reset-step-text"><strong>Give yourself a defined stopping time.</strong> Work without end is not sustainable. Even during deadline season.</div></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ══════════════════════════════════════════
+           TOOLKIT 3 — The Burnout Plateau
+      ═══════════════════════════════════════════════ -->
+      <div class="toolkit-card" id="card-plateau">
+        <div class="kit-lock" id="lock-plateau">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-price">$12</div>
+          <div class="lock-note">One-time · yours to keep</div>
+          <a class="lock-btn" href="kit-plateau.html">Get this toolkit →</a>
+          <div class="lock-or">or</div>
+          <a class="lock-plus-link" href="upgrade.html">Unlock all 3 with After Hours+ →</a>
+        </div>
+
+        <div class="kit-header">
+          <div class="kit-glyph">◎</div>
+          <div class="kit-meta">
+            <div class="kit-eyebrow">Digital Toolkit · $12</div>
+            <h2 class="kit-name">The Burnout Plateau</h2>
+            <p class="kit-quote">"The plateau is not failure. It's what happens when a person has given more than they had."</p>
+            <div class="kit-tags">
+              <span class="kit-tag">7 exercises</span>
+              <span class="kit-tag">10 journal prompts</span>
+              <span class="kit-tag">Gentle re-entry plan</span>
+            </div>
+          </div>
+          <div class="kit-actions">
+            <a class="kit-btn-download" href="Toolkit_3_The_Burnout_Plateau.pdf" download>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PDF
+            </a>
+            <button class="kit-btn-save" id="save-plateau" onclick="toggleSave('plateau')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span id="save-plateau-label">Save to Library</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="kit-tabs-bar">
+          <button class="kit-tab active" onclick="switchTab('plateau','exercises')">Exercises</button>
+          <button class="kit-tab" onclick="switchTab('plateau','prompts')">Journal Prompts</button>
+          <button class="kit-tab" onclick="switchTab('plateau','reset')">Reset Plan</button>
+        </div>
+
+        <div class="kit-panel active" id="plateau-exercises">
+          <div class="exercise-list">
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">1</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Map what's been depleted</span>
+                  <span class="exercise-preview">Burnout depletes different things in different people.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Draw four columns (or write four headings): Physical. Emotional. Creative. Social.</li>
+                  <li><div class="step-dot">2</div>Under each, write what you've given from that category in the last three months.</li>
+                  <li><div class="step-dot">3</div>Circle the ones that feel most empty.</li>
+                  <li><div class="step-dot">4</div>This is not a to-do list. It's a map. You don't have to fix all of it right now.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">2</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Find one thing that still has texture</span>
+                  <span class="exercise-preview">The plateau flattens everything. This looks for something that hasn't gone flat.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Ask: is there anything in the last week that caught my attention? Even briefly. Even something small. (A song. A smell. A moment of quiet.)</li>
+                  <li><div class="step-dot">2</div>Write it down. Describe it in detail — not what it meant, just what it was.</li>
+                  <li><div class="step-dot">3</div>This is evidence that something in you is still responsive. That matters more than it might seem.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">3</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Name what you've lost without catastrophising</span>
+                  <span class="exercise-preview">The plateau often involves grief. This exercise names it without amplifying it.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Write: "I used to _______ and I miss it."</li>
+                  <li><div class="step-dot">2</div>Write it for as many things as feel true. Don't stop yourself.</li>
+                  <li><div class="step-dot">3</div>Read the list. Say: "These things mattered to me. That's real."</li>
+                  <li><div class="step-dot">4</div>Don't try to get them back right now. Just acknowledge them.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">4</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Reduce the load without abandoning it</span>
+                  <span class="exercise-preview">Plateau recovery is slow. This exercise looks at what can be reduced.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>List everything you're currently responsible for.</li>
+                  <li><div class="step-dot">2</div>Ask of each item: can this be smaller right now? Delegated? Delayed?</li>
+                  <li><div class="step-dot">3</div>Choose one thing to make smaller this week. Just one.</li>
+                  <li><div class="step-dot">4</div>Do it without guilt. Reducing the load is not quitting — it's creating the conditions for recovery.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">5</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Relearn something that once felt easy</span>
+                  <span class="exercise-preview">The plateau can make familiar things feel effortful. This approaches one of them gently.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Choose one small thing you used to do easily that feels hard now. (Cooking a meal. Reading. Talking to a friend.)</li>
+                  <li><div class="step-dot">2</div>Do it in its smallest possible form. (Boil an egg. Read one page. Send one message.)</li>
+                  <li><div class="step-dot">3</div>Notice that you did it. Don't grade it. Just notice.</li>
+                  <li><div class="step-dot">4</div>You don't have to do more. This counts.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">6</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Let the flat days be flat</span>
+                  <span class="exercise-preview">One of the most exhausting parts of the plateau is trying to feel better.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>Decide that today doesn't need to be better than it is.</li>
+                  <li><div class="step-dot">2</div>Write: "Today can be flat. That's allowed."</li>
+                  <li><div class="step-dot">3</div>Remove one thing from today's expectations. Even if it feels important.</li>
+                  <li><div class="step-dot">4</div>If the flatness shifts on its own, let it. If it doesn't, that's also okay.</li>
+                  <li><div class="step-dot">5</div>Repeat as needed. The plateau lifts — it just doesn't respond to being pushed.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="exercise-item">
+              <button class="exercise-toggle" onclick="toggleExercise(this)">
+                <div class="exercise-num">7</div>
+                <div class="exercise-title-wrap">
+                  <span class="exercise-name">Notice the slow return</span>
+                  <span class="exercise-preview">Recovery from the plateau is rarely dramatic. It comes back in small signals.</span>
+                </div>
+                <svg class="exercise-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="exercise-body">
+                <ol class="exercise-steps">
+                  <li><div class="step-dot">1</div>At the end of today, ask: was there one moment that felt slightly more alive?</li>
+                  <li><div class="step-dot">2</div>Write it down — even if it was tiny, even if you're not sure.</li>
+                  <li><div class="step-dot">3</div>Keep a list of these. Not as evidence of progress — as a record of signal.</li>
+                  <li><div class="step-dot">4</div>Over time, the list will show you something the plateau is hiding: that you are still capable of feeling.</li>
+                </ol>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="kit-panel" id="plateau-prompts">
+          <div class="prompts-grid">
+            <div class="prompt-card">"What has the plateau taken from me, and what has it, strangely, given me?"</div>
+            <div class="prompt-card">"If the flat feeling could speak, what would it say it needs?"</div>
+            <div class="prompt-card">"What was I doing before this started that I can no longer keep doing?"</div>
+            <div class="prompt-card">"What do I actually want — not what I think I should want?"</div>
+            <div class="prompt-card">"Who have I been, lately, that I don't recognise?"</div>
+            <div class="prompt-card">"What would feel kind to do for myself today — not productive, just kind?"</div>
+            <div class="prompt-card">"Is there anything I'm holding onto that I could put down for a while?"</div>
+            <div class="prompt-card">"What would recovery look like, if it came slowly and quietly?"</div>
+            <div class="prompt-card">"When I imagine a version of myself who feels okay again, what are they doing differently?"</div>
+            <div class="prompt-card">"What am I not saying to anyone right now?"</div>
+          </div>
+        </div>
+
+        <div class="kit-panel" id="plateau-reset">
+          <p class="reset-intro">This is not a recovery plan. Recovery isn't a plan — it's a process. This is a set of small moves for days when the flatness is especially thick.</p>
+          <div class="reset-steps">
+            <div class="reset-step"><div class="reset-step-num">1</div><div class="reset-step-text"><strong>Decide that today counts,</strong> even if nothing significant happens in it. Existing on the plateau is not the same as failing.</div></div>
+            <div class="reset-step"><div class="reset-step-num">2</div><div class="reset-step-text"><strong>Find one tiny anchor</strong> — something you do every day that is small and certain. (Coffee. A specific chair. A song. A window.) Let that anchor the day.</div></div>
+            <div class="reset-step"><div class="reset-step-num">3</div><div class="reset-step-text"><strong>Do one thing that requires mild engagement.</strong> Not much. A podcast while walking. A short call with someone you trust. One page of something.</div></div>
+            <div class="reset-step"><div class="reset-step-num">4</div><div class="reset-step-text"><strong>Notice if anything lands differently</strong> than yesterday. It might not. That's fine.</div></div>
+            <div class="reset-step"><div class="reset-step-num">5</div><div class="reset-step-text"><strong>Eat something real. Sleep as much as your body allows.</strong> These are not small things — they are the conditions in which recovery is even possible.</div></div>
+            <div class="reset-step"><div class="reset-step-num">6</div><div class="reset-step-text"><strong>At the end of the day, don't evaluate it.</strong> Don't ask if it was a good day. Ask only: did I get through it? If yes — that's the whole job.</div></div>
+            <div class="reset-step"><div class="reset-step-num">7</div><div class="reset-step-text"><strong>Tomorrow, do it again.</strong></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-wrap -->
+  </div><!-- /page-main -->
+</div><!-- /app-layout -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/db.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function() {
+  document.addEventListener('DOMContentLoaded', function() {
+    if (typeof requireAuth === 'function' && !requireAuth()) return;
+
+    var u = (typeof getUser === 'function') ? getUser() : {};
+    var isPlus = !!(u.plus);
+
+    /* ── Sidebar ── */
+    var av = document.getElementById('profile-avatar');
+    var pn = document.getElementById('profile-name');
+    var pt = document.getElementById('profile-tag');
+    var ul = document.getElementById('upgrade-nav-link');
+    var soBtn = document.getElementById('signout-btn');
+    if (av) av.textContent = u.name ? u.name.charAt(0).toUpperCase() : '?';
+    if (pn) pn.textContent = u.name || 'You';
+    if (pt) pt.textContent = u.profile || '—';
+    if (ul) ul.style.display = isPlus ? 'none' : 'flex';
+    if (soBtn) soBtn.addEventListener('click', function() {
+      sessionStorage.removeItem('uah_user');
+      window.location.href = 'index.html';
+    });
+
+    /* ── Access check — Plus gets all; individual buyers get specific kits ── */
+    function hasKit(kitId) {
+      if (isPlus) return true;
+      var owned = u.toolkits;
+      if (Array.isArray(owned) && owned.indexOf(kitId) > -1) return true;
+      return false;
+    }
+
+    /* Show/hide lock overlays */
+    ['guilt', 'deadline', 'plateau'].forEach(function(id) {
+      var lock = document.getElementById('lock-' + id);
+      if (!lock) return;
+      if (!hasKit(id)) {
+        lock.classList.add('show');
+        /* blur the tabs and panels behind it */
+        var card = document.getElementById('card-' + id);
+        if (card) {
+          card.querySelectorAll('.kit-tabs-bar, .kit-panel').forEach(function(el) {
+            el.classList.add('kit-blurred');
+          });
+        }
+      }
+    });
+
+    /* ── Save to Library (localStorage) ── */
+    var userId = u.name ? u.name.toLowerCase().replace(/\s+/g,'_') : 'guest';
+    var libKey = 'uah_library_' + userId;
+
+    function getLibrary() {
+      try { return JSON.parse(localStorage.getItem(libKey) || '[]'); } catch(e) { return []; }
+    }
+    function saveLibrary(lib) {
+      try { localStorage.setItem(libKey, JSON.stringify(lib)); } catch(e) {}
+    }
+
+    function refreshSaveButton(kitId) {
+      var lib = getLibrary();
+      var btn = document.getElementById('save-' + kitId);
+      var lbl = document.getElementById('save-' + kitId + '-label');
+      var saved = lib.indexOf(kitId) > -1;
+      if (btn) btn.classList.toggle('saved', saved);
+      if (lbl) lbl.textContent = saved ? '✓ In Library' : 'Save to Library';
+    }
+
+    window.toggleSave = function(kitId) {
+      var lib = getLibrary();
+      var idx = lib.indexOf(kitId);
+      if (idx > -1) { lib.splice(idx, 1); } else { lib.push(kitId); }
+      saveLibrary(lib);
+      refreshSaveButton(kitId);
+    };
+
+    /* Init save button states */
+    ['guilt', 'deadline', 'plateau'].forEach(refreshSaveButton);
+
+    /* ── Apply theme ── */
+    if (typeof initSidebar === 'function') initSidebar();
+  });
+})();
+
+/* ── Tab switcher ── */
+function switchTab(kitId, panelName) {
+  var card = document.getElementById('card-' + kitId);
+  if (!card) return;
+  card.querySelectorAll('.kit-tab').forEach(function(t, i) {
+    var panels = ['exercises', 'prompts', 'reset'];
+    t.classList.toggle('active', panels[i] === panelName);
+  });
+  card.querySelectorAll('.kit-panel').forEach(function(p) {
+    p.classList.toggle('active', p.id === kitId + '-' + panelName);
+  });
+}
+
+/* ── Exercise accordion ── */
+function toggleExercise(btn) {
+  var item = btn.closest('.exercise-item');
+  if (!item) return;
+  var isOpen = item.classList.toggle('open');
+  btn.setAttribute('aria-expanded', isOpen);
+}
+</script>
+</body>
+</html>

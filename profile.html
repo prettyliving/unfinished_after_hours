@@ -76,6 +76,29 @@
     .btn-danger:hover { background: rgba(220,80,80,.06); border-color: rgba(220,80,80,.4); }
     .btn:disabled { opacity: .45; cursor: default; pointer-events: none; }
 
+    /* ── My Toolkits ── */
+    .toolkits-section { margin-bottom: 2.5rem; }
+    .toolkits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .9rem; }
+    .toolkit-library-card {
+      background: var(--cream); border: 1px solid rgba(59,31,58,.08);
+      border-radius: 14px; padding: 1.3rem 1.4rem;
+      display: flex; flex-direction: column; gap: .8rem;
+      transition: box-shadow .18s, transform .15s;
+    }
+    .toolkit-library-card:hover { box-shadow: 0 6px 20px rgba(59,31,58,.07); transform: translateY(-1px); }
+    .tl-glyph { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--coral); line-height: 1; }
+    .tl-name { font-size: .9rem; font-weight: 500; color: var(--plum); line-height: 1.35; }
+    .tl-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .tl-tag { font-size: .67rem; padding: .18rem .5rem; border-radius: 100px; background: rgba(59,31,58,.06); color: var(--text-soft); }
+    .tl-actions { display: flex; gap: .5rem; margin-top: .2rem; }
+    .tl-btn { display: inline-flex; align-items: center; gap: .35rem; padding: .38rem .85rem; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: .75rem; font-weight: 400; text-decoration: none; transition: all .18s; white-space: nowrap; }
+    .tl-btn-open { background: var(--plum); color: rgba(250,247,242,.9); }
+    .tl-btn-open:hover { opacity: .85; }
+    .tl-btn-dl { background: transparent; border: 1.5px solid rgba(59,31,58,.18); color: var(--text-soft); }
+    .tl-btn-dl:hover { border-color: var(--coral); color: var(--coral); }
+    .toolkits-empty { text-align: center; padding: 2.5rem; background: var(--cream); border-radius: 14px; border: 1px dashed rgba(59,31,58,.12); }
+    .toolkits-empty p { font-size: .88rem; color: var(--muted); font-weight: 300; margin-bottom: .8rem; }
+
     /* ── Purchases ── */
     .purchases-section { margin-bottom: 2.5rem; }
     .purchase-empty { text-align: center; padding: 2.5rem; background: var(--cream); border-radius: 14px; border: 1px dashed rgba(59,31,58,.12); }
@@ -145,7 +168,9 @@
       </a>
       <a class="nav-link" href="letters.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Unsent Letters
-      </a>
+
+      <a class="nav-link" href="toolkits.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Toolkits</a>      </a>
     </div>
     <div class="nav-section">
       <div class="nav-section-label">Account</div>
@@ -215,6 +240,14 @@
 
       <div class="sub-actions" id="sub-actions">
         <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- My Toolkits -->
+    <div class="toolkits-section" id="toolkits-section">
+      <p class="section-label">My Toolkits</p>
+      <div id="toolkits-wrap">
+        <!-- populated by JS -->
       </div>
     </div>
 
@@ -385,6 +418,55 @@ document.addEventListener('DOMContentLoaded', function() {
         'Upgrade to After Hours+' +
       '</a>';
   }
+
+  // ── My Toolkits ──
+  (function() {
+    var KITS = [
+      { id: 'guilt',    glyph: '✦', name: 'Productivity Guilt Survival Kit', tags: ['6 exercises','10 prompts'], file: 'Toolkit_1_Productivity_Guilt_Survival_Kit.pdf' },
+      { id: 'deadline', glyph: '◈', name: 'Deadline Season Mode',            tags: ['7 exercises','10 prompts'], file: 'Toolkit_2_Deadline_Season_Mode.pdf' },
+      { id: 'plateau',  glyph: '◎', name: 'The Burnout Plateau',             tags: ['7 exercises','10 prompts'], file: 'Toolkit_3_The_Burnout_Plateau.pdf' }
+    ];
+
+    var userId = u.name ? u.name.toLowerCase().replace(/\s+/g,'_') : 'guest';
+    var libKey = 'uah_library_' + userId;
+    var lib;
+    try { lib = JSON.parse(localStorage.getItem(libKey) || '[]'); } catch(e) { lib = []; }
+
+    function hasKit(id) {
+      if (isPlus) return true;
+      if (u.toolkits && Array.isArray(u.toolkits) && u.toolkits.indexOf(id) > -1) return true;
+      return false;
+    }
+
+    var accessible = KITS.filter(function(k) { return hasKit(k.id) || lib.indexOf(k.id) > -1; });
+    var wrap = document.getElementById('toolkits-wrap');
+    var section = document.getElementById('toolkits-section');
+    if (!wrap) return;
+
+    if (accessible.length === 0) {
+      wrap.innerHTML = '<div class="toolkits-empty"><p>No toolkits in your library yet.</p><a href="toolkits.html" class="btn btn-secondary">Browse Toolkits →</a></div>';
+    } else {
+      var grid = document.createElement('div');
+      grid.className = 'toolkits-grid';
+      accessible.forEach(function(k) {
+        var card = document.createElement('div');
+        card.className = 'toolkit-library-card';
+        card.innerHTML =
+          '<div class="tl-glyph">' + k.glyph + '</div>' +
+          '<div class="tl-name">' + k.name + '</div>' +
+          '<div class="tl-tags">' + k.tags.map(function(t){ return '<span class="tl-tag">'+t+'</span>'; }).join('') + '</div>' +
+          '<div class="tl-actions">' +
+            '<a class="tl-btn tl-btn-open" href="toolkits.html#card-' + k.id + '">Open →</a>' +
+            '<a class="tl-btn tl-btn-dl" href="' + k.file + '" download>' +
+              '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>' +
+              ' PDF' +
+            '</a>' +
+          '</div>';
+        grid.appendChild(card);
+      });
+      wrap.appendChild(grid);
+    }
+  })();
 
   // ── Purchases ──
   // Build purchase list from user object (kits stored as u.purchases[])
