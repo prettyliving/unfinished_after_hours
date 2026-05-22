@@ -122,6 +122,90 @@
     .usage-bar { height: 4px; background: rgba(59,31,58,.08); border-radius: 2px; margin-top: .7rem; overflow: hidden; }
     .usage-bar-fill { height: 100%; border-radius: 2px; background: var(--coral); transition: width .6s ease; }
 
+    /* ── Feedback form ── */
+    .feedback-section { margin-bottom: 2.5rem; }
+    .feedback-card {
+      background: var(--cream); border: 1px solid rgba(59,31,58,.08);
+      border-radius: 16px; overflow: hidden;
+    }
+    .feedback-toggle {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 1.3rem 1.8rem; background: none; border: none; cursor: pointer;
+      text-align: left; transition: background .15s;
+    }
+    .feedback-toggle:hover { background: rgba(59,31,58,.03); }
+    .feedback-toggle-left { display: flex; align-items: center; gap: .75rem; }
+    .feedback-toggle-icon {
+      width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+      background: color-mix(in srgb, var(--coral) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--coral) 22%, transparent);
+      display: flex; align-items: center; justify-content: center; color: var(--coral);
+    }
+    .feedback-toggle-title { font-size: .92rem; font-weight: 500; color: var(--plum); display: block; }
+    .feedback-toggle-sub { font-size: .78rem; color: var(--muted); font-weight: 300; }
+    .feedback-toggle-chevron { color: var(--muted); transition: transform .22s; flex-shrink: 0; }
+    .feedback-card.open .feedback-toggle-chevron { transform: rotate(180deg); }
+    .feedback-body { display: none; padding: 0 1.8rem 1.8rem; border-top: 1px solid rgba(59,31,58,.07); }
+    .feedback-card.open .feedback-body { display: block; }
+
+    /* Star rating */
+    .fb-label { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 1.4rem 0 .7rem; }
+    .fb-stars { display: flex; gap: .3rem; }
+    .fb-star {
+      width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid rgba(59,31,58,.13);
+      background: var(--warm-white); cursor: pointer; display: flex; align-items: center;
+      justify-content: center; font-size: 1rem; transition: all .15s;
+    }
+    .fb-star:hover, .fb-star.on { background: rgba(232,112,90,.1); border-color: var(--coral); }
+
+    /* Category chips */
+    .fb-cats { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .fb-cat {
+      padding: .38rem .95rem; border-radius: 100px; font-size: .8rem; font-weight: 400;
+      border: 1.5px solid rgba(59,31,58,.13); background: var(--warm-white);
+      color: var(--text-soft); cursor: pointer; transition: all .16s;
+    }
+    .fb-cat:hover { border-color: var(--plum-light); color: var(--plum); }
+    .fb-cat.selected { background: var(--plum); border-color: var(--plum); color: rgba(250,247,242,.9); }
+
+    /* Textarea */
+    .fb-textarea {
+      width: 100%; min-height: 110px; resize: vertical;
+      background: var(--warm-white); border: 1.5px solid rgba(59,31,58,.12);
+      border-radius: 12px; padding: .9rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 300;
+      color: var(--text); line-height: 1.6; outline: none;
+      transition: border-color .2s;
+    }
+    .fb-textarea:focus { border-color: var(--plum-light); }
+    .fb-textarea::placeholder { color: var(--muted); }
+    .fb-char { font-size: .72rem; color: var(--muted); text-align: right; margin-top: .35rem; }
+    .fb-char.warn { color: rgba(200,80,80,.8); }
+
+    /* Submit row */
+    .fb-submit-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; flex-wrap: wrap; }
+    .fb-hint { font-size: .78rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
+    .fb-submit {
+      background: var(--coral); color: #fff; border: none; border-radius: 100px;
+      padding: .65rem 1.6rem; font-family: 'DM Sans', sans-serif; font-size: .84rem;
+      font-weight: 500; letter-spacing: .04em; cursor: pointer;
+      transition: opacity .18s, transform .15s; white-space: nowrap;
+    }
+    .fb-submit:hover { opacity: .88; transform: translateY(-1px); }
+    .fb-submit:disabled { opacity: .45; cursor: default; transform: none; }
+
+    /* Success / error states */
+    .fb-success {
+      display: none; text-align: center; padding: 2rem 1rem;
+    }
+    .fb-success.show { display: block; }
+    .fb-form.hidden { display: none; }
+    .fb-success-icon { font-size: 2rem; margin-bottom: .7rem; }
+    .fb-success-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--plum); margin-bottom: .4rem; }
+    .fb-success-sub { font-size: .85rem; color: var(--muted); font-weight: 300; }
+    .fb-error { font-size: .8rem; color: rgba(180,50,50,.85); margin-top: .5rem; display: none; }
+    .fb-error.show { display: block; }
+
     /* ── Cancel Modal ── */
     .modal-overlay { position: fixed; inset: 0; background: rgba(20,10,30,.45); backdrop-filter: blur(4px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1.5rem; }
     .modal-overlay.open { display: flex; }
@@ -268,6 +352,74 @@
       <p class="section-label">This Month</p>
       <div class="usage-grid" id="usage-grid">
         <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Feedback -->
+    <div class="feedback-section">
+      <p class="section-label">Feedback</p>
+      <div class="feedback-card" id="feedbackCard">
+        <button class="feedback-toggle" onclick="toggleFeedbackCard()" aria-expanded="false" id="feedbackToggleBtn">
+          <div class="feedback-toggle-left">
+            <div class="feedback-toggle-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <span class="feedback-toggle-title">Send feedback</span>
+              <span class="feedback-toggle-sub">Bug, idea, or just something you wanted to say</span>
+            </div>
+          </div>
+          <svg class="feedback-toggle-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        <div class="feedback-body">
+
+          <!-- Success state -->
+          <div class="fb-success" id="fbSuccess">
+            <div class="fb-success-icon">✦</div>
+            <div class="fb-success-title">Thank you</div>
+            <p class="fb-success-sub">Every piece of feedback shapes what this becomes.</p>
+          </div>
+
+          <!-- Form -->
+          <form class="fb-form" id="fbForm" onsubmit="submitFeedback(event)">
+
+            <p class="fb-label">How's it going?</p>
+            <div class="fb-stars" id="fbStars" role="group" aria-label="Rating">
+              <button type="button" class="fb-star" data-val="1" onclick="setRating(1)" title="1 — Not great">😔</button>
+              <button type="button" class="fb-star" data-val="2" onclick="setRating(2)" title="2 — Could be better">😐</button>
+              <button type="button" class="fb-star" data-val="3" onclick="setRating(3)" title="3 — It's okay">🙂</button>
+              <button type="button" class="fb-star" data-val="4" onclick="setRating(4)" title="4 — Pretty good">😊</button>
+              <button type="button" class="fb-star" data-val="5" onclick="setRating(5)" title="5 — Love it">✨</button>
+            </div>
+
+            <p class="fb-label">What's this about?</p>
+            <div class="fb-cats" role="group" aria-label="Category">
+              <button type="button" class="fb-cat" data-val="bug"     onclick="setCat(this)">Something's broken</button>
+              <button type="button" class="fb-cat" data-val="feature" onclick="setCat(this)">Feature idea</button>
+              <button type="button" class="fb-cat" data-val="general" onclick="setCat(this)">General thoughts</button>
+              <button type="button" class="fb-cat" data-val="love"    onclick="setCat(this)">Just wanted to say ✦</button>
+            </div>
+
+            <p class="fb-label">Tell us more</p>
+            <textarea
+              class="fb-textarea" id="fbMessage"
+              placeholder="Whatever you're thinking — no need to filter it."
+              maxlength="2000"
+              oninput="updateCharCount(this)"
+              required
+            ></textarea>
+            <div class="fb-char" id="fbChar">0 / 2000</div>
+
+            <div class="fb-error" id="fbError"></div>
+
+            <div class="fb-submit-row">
+              <p class="fb-hint">Anonymous if you prefer — just leave the message and hit send.</p>
+              <button type="submit" class="fb-submit" id="fbSubmitBtn">Send feedback</button>
+            </div>
+
+          </form>
+        </div>
       </div>
     </div>
 
@@ -592,6 +744,124 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
+
+/* ═══════════════════════════════════════════════════
+   FEEDBACK FORM
+   ════════════════════════════════════════════════ */
+(function() {
+  var _rating   = 0;
+  var _category = '';
+
+  /* Toggle open/close */
+  window.toggleFeedbackCard = function() {
+    var card = document.getElementById('feedbackCard');
+    var btn  = document.getElementById('feedbackToggleBtn');
+    if (!card) return;
+    var isOpen = card.classList.toggle('open');
+    if (btn) btn.setAttribute('aria-expanded', isOpen);
+  };
+
+  /* Star rating */
+  window.setRating = function(val) {
+    _rating = val;
+    document.querySelectorAll('.fb-star').forEach(function(s) {
+      s.classList.toggle('on', parseInt(s.dataset.val) <= val);
+    });
+  };
+
+  /* Category chips */
+  window.setCat = function(el) {
+    _category = el.dataset.val;
+    document.querySelectorAll('.fb-cat').forEach(function(c) {
+      c.classList.toggle('selected', c === el);
+    });
+  };
+
+  /* Live char count */
+  window.updateCharCount = function(el) {
+    var n   = el.value.length;
+    var lbl = document.getElementById('fbChar');
+    if (!lbl) return;
+    lbl.textContent = n + ' / 2000';
+    lbl.classList.toggle('warn', n > 1800);
+  };
+
+  /* Submit */
+  window.submitFeedback = async function(e) {
+    e.preventDefault();
+    var msg    = (document.getElementById('fbMessage') || {}).value || '';
+    var errEl  = document.getElementById('fbError');
+    var btn    = document.getElementById('fbSubmitBtn');
+
+    /* Validation */
+    if (!msg.trim()) {
+      showFbError('Please add a message before sending.'); return;
+    }
+    if (!_category) {
+      showFbError('Pick a category so we know where to route this.'); return;
+    }
+    hideFbError();
+
+    btn.disabled     = true;
+    btn.textContent  = 'Sending…';
+
+    /* Get user context */
+    var u         = {};
+    try { u = JSON.parse(sessionStorage.getItem('uah_user') || '{}'); } catch(e) {}
+    var uid       = null;
+    try {
+      if (typeof dbGetUserId === 'function') uid = await dbGetUserId();
+    } catch(e) {}
+
+    /* Insert into Supabase */
+    var payload = {
+      user_id:   uid   || null,
+      user_name: u.name || null,
+      category:  _category,
+      rating:    _rating || null,
+      message:   msg.trim(),
+      page:      'profile'
+    };
+
+    var result = { error: null };
+    try {
+      if (typeof db !== 'undefined' && db) {
+        var res = await db.from('feedback').insert(payload);
+        result.error = res.error;
+      } else {
+        result.error = { message: 'Database not available' };
+      }
+    } catch(err) {
+      result.error = { message: err.message || 'Unknown error' };
+    }
+
+    btn.disabled    = false;
+    btn.textContent = 'Send feedback';
+
+    if (result.error) {
+      showFbError('Couldn\'t send right now — please try again in a moment.');
+      console.error('[feedback]', result.error);
+      return;
+    }
+
+    /* Success */
+    var form    = document.getElementById('fbForm');
+    var success = document.getElementById('fbSuccess');
+    if (form)    form.classList.add('hidden');
+    if (success) success.classList.add('show');
+  };
+
+  function showFbError(msg) {
+    var el = document.getElementById('fbError');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+  }
+  function hideFbError() {
+    var el = document.getElementById('fbError');
+    if (el) el.classList.remove('show');
+  }
+})();
 </script>
 </body>
 </html>

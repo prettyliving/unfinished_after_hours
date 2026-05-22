@@ -250,6 +250,28 @@ async function dbDeleteTodo(id) {
   return db.from('todos').delete().eq('id', id);
 }
 
+// ── Feedback ─────────────────────────────────────────────────
+
+/**
+ * Save a feedback submission.
+ * @param {object} opts  { category, message, rating?, page? }
+ * rating is 1-5 or null. category is 'bug'|'feature'|'general'|'love'.
+ */
+async function dbSubmitFeedback({ category, message, rating, page }) {
+  if (!db) return { error: 'no db' };
+  var uid      = await dbGetUserId();          // null is fine — anon allowed
+  var u        = {};
+  try { u = JSON.parse(sessionStorage.getItem('uah_user') || '{}'); } catch(e) {}
+  return db.from('feedback').insert({
+    user_id:   uid   || null,
+    user_name: u.name || null,
+    category:  category,
+    rating:    rating  || null,
+    message:   message,
+    page:      page    || null
+  });
+}
+
 async function dbMarkEnough() {
   if (!db) return { error: 'no db' };
   var uid = await dbGetUserId();
