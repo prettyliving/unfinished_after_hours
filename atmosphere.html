@@ -128,20 +128,69 @@
     .vol-slider::-webkit-slider-thumb:hover { transform: scale(1.25); }
     .vol-slider::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--coral); cursor: pointer; border: none; }
 
+    /* ── Dock wrapper (handles slide-in/out) ── */
+    .dock-wrap {
+      position: fixed; bottom: 1.5rem; left: 50%;
+      transform: translateX(-50%) translateY(130px);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+      display: flex; flex-direction: column; align-items: center; gap: .55rem;
+      z-index: 100; pointer-events: none;
+    }
+    .dock-wrap.visible { transform: translateX(-50%) translateY(0); pointer-events: auto; }
+
+    /* ── Sleep timer picker ── */
+    .timer-picker {
+      display: none; flex-direction: column; gap: .65rem;
+      background: color-mix(in srgb, var(--plum) 92%, black);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 16px; padding: 1rem 1.1rem;
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 8px 40px rgba(0,0,0,.5);
+      min-width: 268px;
+    }
+    .timer-picker.open { display: flex; }
+    .timer-picker-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.38); font-weight: 500; }
+    .timer-options { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .timer-opt {
+      padding: .32rem .88rem; border-radius: 100px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.65); font-family: 'DM Sans', sans-serif;
+      font-size: .78rem; cursor: pointer; transition: all .18s; font-weight: 300;
+    }
+    .timer-opt:hover { background: rgba(255,255,255,.16); color: rgba(255,255,255,.9); border-color: rgba(255,255,255,.3); }
+    .timer-opt.selected { background: var(--coral); border-color: var(--coral); color: #fff; font-weight: 400; }
+    .timer-cancel {
+      display: none; width: 100%; text-align: center;
+      padding: .3rem .88rem; border-radius: 100px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.38); font-family: 'DM Sans', sans-serif;
+      font-size: .75rem; cursor: pointer; transition: all .18s; font-weight: 300;
+    }
+    .timer-cancel.show { display: block; }
+    .timer-cancel:hover { background: rgba(255,80,80,.15); border-color: rgba(255,80,80,.25); color: rgba(255,120,120,.85); }
+
     /* ── Now playing dock ── */
     .now-playing-dock {
-      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(100px);
-      background: color-mix(in srgb, var(--coral) 20%, color-mix(in srgb, var(--plum) 92%, black)); backdrop-filter: blur(20px);
+      background: color-mix(in srgb, var(--coral) 20%, color-mix(in srgb, var(--plum) 92%, black)); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border: 1px solid color-mix(in srgb, var(--coral) 40%, transparent);
       color: rgba(255,255,255,.9);
       border-radius: 100px; padding: .7rem .7rem .7rem 1.4rem;
-      display: flex; align-items: center; gap: 1rem;
+      display: flex; align-items: center; gap: .85rem;
       box-shadow: 0 8px 32px rgba(0,0,0,.4);
-      transition: transform .35s cubic-bezier(.34,1.56,.64,1);
-      z-index: 100; white-space: nowrap;
-      font-size: .82rem; font-weight: 300;
+      white-space: nowrap; font-size: .82rem; font-weight: 300;
     }
-    .now-playing-dock.visible { transform: translateX(-50%) translateY(0); }
+    .dock-timer-countdown {
+      display: none; font-size: .78rem; font-weight: 500;
+      color: var(--coral); font-variant-numeric: tabular-nums; letter-spacing: .01em;
+    }
+    .dock-timer-btn {
+      width: 28px; height: 28px; border-radius: 50%; padding: 0; flex-shrink: 0;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all .2s; color: rgba(255,255,255,.6);
+    }
+    .dock-timer-btn:hover { background: rgba(255,255,255,.18); color: rgba(255,255,255,.9); }
+    .dock-timer-btn.active { background: color-mix(in srgb, var(--coral) 22%, transparent); border-color: color-mix(in srgb, var(--coral) 55%, transparent); color: var(--coral); }
     .dock-label { display: flex; align-items: center; gap: .55rem; }
     .dock-dots { display: flex; gap: 3px; align-items: center; }
     .dock-dots span { display: block; width: 3px; height: 3px; border-radius: 50%; background: var(--coral); animation: pulse 1.4s ease-in-out infinite; }
@@ -336,12 +385,30 @@
   </div>
 </div>
 
-<div class="now-playing-dock" id="nowPlayingDock">
-  <div class="dock-label">
-    <div class="dock-dots"><span></span><span></span><span></span></div>
-    <span id="dockText">1 layer playing</span>
+<div class="dock-wrap" id="dockWrap">
+  <div class="timer-picker" id="timerPicker">
+    <p class="timer-picker-label">Stop sounds after</p>
+    <div class="timer-options">
+      <button class="timer-opt" data-mins="15"  onclick="setTimer(15)">15 min</button>
+      <button class="timer-opt" data-mins="30"  onclick="setTimer(30)">30 min</button>
+      <button class="timer-opt" data-mins="45"  onclick="setTimer(45)">45 min</button>
+      <button class="timer-opt" data-mins="60"  onclick="setTimer(60)">1 hr</button>
+      <button class="timer-opt" data-mins="90"  onclick="setTimer(90)">90 min</button>
+      <button class="timer-opt" data-mins="120" onclick="setTimer(120)">2 hr</button>
+    </div>
+    <button class="timer-cancel" id="timerCancelBtn" onclick="cancelTimer()">✕ Cancel timer</button>
   </div>
-  <button class="dock-stop" onclick="stopAll()">Stop all</button>
+  <div class="now-playing-dock" id="nowPlayingDock">
+    <div class="dock-label">
+      <div class="dock-dots"><span></span><span></span><span></span></div>
+      <span id="dockText">1 layer playing</span>
+    </div>
+    <span class="dock-timer-countdown" id="dockTimerCountdown"></span>
+    <button class="dock-timer-btn" id="dockTimerBtn" title="Sleep timer" onclick="toggleTimerPicker()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    </button>
+    <button class="dock-stop" onclick="stopAll()">Stop all</button>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -512,18 +579,86 @@
   window.stopAll = function() {
     Object.keys(activeSounds).forEach(function(id) { deactivateSound(id); });
     activeSounds = {};
+    clearTimer();
     updateDock();
   };
 
   /* ── Dock ── */
   function updateDock() {
     var count = Object.keys(activeSounds).length;
-    var dock  = document.getElementById('nowPlayingDock');
+    var wrap  = document.getElementById('dockWrap');
     var text  = document.getElementById('dockText');
-    if (!dock) return;
-    dock.classList.toggle('visible', count > 0);
+    if (!wrap) return;
+    wrap.classList.toggle('visible', count > 0);
     if (text) text.textContent = count + ' layer' + (count !== 1 ? 's' : '') + ' playing';
+    if (count === 0) {
+      var picker = document.getElementById('timerPicker');
+      if (picker) picker.classList.remove('open');
+      var btn = document.getElementById('dockTimerBtn');
+      if (btn) btn.classList.remove('active');
+    }
   }
+
+  /* ── Sleep timer ── */
+  var timerInterval = null;
+  var timerEnd      = null;
+
+  function tickTimer() {
+    var remaining = timerEnd - Date.now();
+    if (remaining <= 0) { stopAll(); return; }
+    updateTimerDisplay();
+  }
+
+  function updateTimerDisplay() {
+    var el = document.getElementById('dockTimerCountdown');
+    if (!el) return;
+    if (!timerEnd) { el.style.display = 'none'; el.textContent = ''; return; }
+    var remaining = Math.max(0, timerEnd - Date.now());
+    var m = Math.floor(remaining / 60000);
+    var s = Math.floor((remaining % 60000) / 1000);
+    el.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+    el.style.display = '';
+  }
+
+  function clearTimer() {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    timerEnd = null;
+    updateTimerDisplay();
+    document.querySelectorAll('.timer-opt').forEach(function(b) { b.classList.remove('selected'); });
+    var cancelBtn = document.getElementById('timerCancelBtn');
+    if (cancelBtn) cancelBtn.classList.remove('show');
+    var btn = document.getElementById('dockTimerBtn');
+    if (btn) btn.classList.remove('active');
+  }
+
+  window.setTimer = function(mins) {
+    clearTimer();
+    timerEnd = Date.now() + mins * 60 * 1000;
+    timerInterval = setInterval(tickTimer, 1000);
+    var opt = document.querySelector('.timer-opt[data-mins="' + mins + '"]');
+    if (opt) opt.classList.add('selected');
+    var cancelBtn = document.getElementById('timerCancelBtn');
+    if (cancelBtn) cancelBtn.classList.add('show');
+    var picker = document.getElementById('timerPicker');
+    if (picker) picker.classList.remove('open');
+    var btn = document.getElementById('dockTimerBtn');
+    if (btn) btn.classList.remove('active');
+    updateTimerDisplay();
+  };
+
+  window.cancelTimer = function() {
+    clearTimer();
+    var picker = document.getElementById('timerPicker');
+    if (picker) picker.classList.remove('open');
+  };
+
+  window.toggleTimerPicker = function() {
+    var picker = document.getElementById('timerPicker');
+    var btn    = document.getElementById('dockTimerBtn');
+    if (!picker) return;
+    var isOpen = picker.classList.toggle('open');
+    if (btn) btn.classList.toggle('active', isOpen);
+  };
 
   /* ── Init ── */
   document.addEventListener('DOMContentLoaded', function() {
@@ -542,6 +677,18 @@
     }
 
     buildUI();
+
+    /* close timer picker when clicking outside */
+    document.addEventListener('click', function(e) {
+      var picker = document.getElementById('timerPicker');
+      var btn    = document.getElementById('dockTimerBtn');
+      if (picker && picker.classList.contains('open')) {
+        if (!picker.contains(e.target) && btn && !btn.contains(e.target)) {
+          picker.classList.remove('open');
+          btn.classList.remove('active');
+        }
+      }
+    });
   });
 })();
 </script>
