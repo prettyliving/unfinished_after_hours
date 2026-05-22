@@ -33,7 +33,7 @@ app.post(
 app.use(express.json());
 
 // Serve the static front-end files from the same directory
-app.use(express.static(path.join(__dirname)));
+app.use(express.static(path.join(__dirname, '..')));
 
 // ── Product catalogue ──────────────────────────────────────────────────
 // Map each product key → { priceEnvVar, mode }

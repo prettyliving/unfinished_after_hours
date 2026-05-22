@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atmosphere — Unfinished, After Hours</title>
+  <meta name="description" content="Ambient soundscapes for burnout. Layer rain, café, nature, and 2AM sounds into a space that feels like yours.">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="js/mobile-nav.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Dark canvas for the atmosphere page */
+    --atm-bg:        #100b1c;
+    --atm-card:      rgba(255,255,255,.06);
+    --atm-card-hover:rgba(255,255,255,.10);
+    --atm-border:    rgba(255,255,255,.11);
+    --atm-text:      rgba(238,230,252,.92);
+    --atm-muted:     rgba(238,230,252,.48);
+    --atm-subtle:    rgba(238,230,252,.28);
+
+    body { font-family: 'DM Sans', sans-serif; background: var(--warm-white); color: var(--text); min-height: 100vh; }
+    .app-layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+
+    /* ── Sidebar ── */
+    aside { background: var(--plum); padding: 2rem 1.5rem; display: flex; flex-direction: column; gap: 2rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .aside-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 500; color: rgba(250,247,242,.85); text-decoration: none; line-height: 1.3; }
+    .nav-section { display: flex; flex-direction: column; gap: .3rem; }
+    .nav-section-label { font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(250,247,242,.3); padding: .5rem .6rem .3rem; font-weight: 500; }
+    .nav-link { display: flex; align-items: center; gap: .7rem; padding: .6rem .8rem; border-radius: 8px; font-size: .85rem; color: rgba(250,247,242,.6); text-decoration: none; transition: background .2s, color .2s; font-weight: 300; }
+    .nav-link:hover  { background: rgba(255,255,255,.08); color: rgba(250,247,242,.9); }
+    .nav-link.active { background: rgba(255,255,255,.12); color: rgba(250,247,242,1); font-weight: 400; }
+    .nav-link svg    { opacity: .7; flex-shrink: 0; }
+    .nav-link.active svg { opacity: 1; }
+    .nav-link.upgrade-link { color: rgba(232,112,90,.8); border: 1px solid rgba(232,112,90,.2); background: rgba(232,112,90,.07); margin-top: .4rem; }
+    .nav-link.upgrade-link:hover { background: rgba(232,112,90,.14); color: rgba(232,112,90,1); }
+    .aside-bottom { margin-top: auto; display: flex; flex-direction: column; gap: .35rem; }
+    .signout-btn { display: block; width: 100%; text-align: left; padding: .45rem .9rem; font-family: 'DM Sans', sans-serif; font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(250,247,242,.28); background: none; border: none; cursor: pointer; border-radius: 8px; transition: color .2s, background .2s; }
+    .signout-btn:hover { color: rgba(250,247,242,.6); background: rgba(255,255,255,.06); }
+    .profile-pill { display: flex; align-items: center; gap: .7rem; padding: .7rem .8rem; border-radius: 10px; background: rgba(255,255,255,.07); }
+    .profile-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--coral); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 500; color: #fff; flex-shrink: 0; }
+    .profile-name { font-size: .82rem; color: rgba(250,247,242,.75); font-weight: 300; }
+    .profile-tag  { font-size: .68rem; color: rgba(250,247,242,.4); letter-spacing: .04em; }
+
+    /* ── Dark main area ── */
+    .page-main  { overflow-y: auto; background: #100b1c; }
+    .page-wrap  { max-width: 960px; margin: 0 auto; padding: 3.5rem 5vw 8rem; }
+    .page-header { margin-bottom: 2.5rem; }
+    .eyebrow { font-size: .65rem; letter-spacing: .16em; text-transform: uppercase; color: var(--coral); font-weight: 500; margin-bottom: .7rem; opacity: .9; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 300; color: rgba(238,230,252,.95); margin-bottom: .45rem; line-height: 1.15; }
+    .page-sub { font-size: .92rem; color: rgba(238,230,252,.45); font-weight: 300; line-height: 1.6; }
+
+    /* ── Category tabs ── */
+    .category-tabs { display: flex; gap: .5rem; margin-bottom: 2.8rem; flex-wrap: wrap; }
+    .cat-tab { display: flex; align-items: center; gap: .45rem; padding: .45rem 1.1rem; border-radius: 100px; font-size: .78rem; letter-spacing: .05em; cursor: pointer; border: 1.5px solid rgba(255,255,255,.18); background: transparent; color: rgba(238,230,252,.6); font-family: 'DM Sans', sans-serif; transition: all .2s; font-weight: 400; }
+    .cat-tab:hover:not(.active) { border-color: rgba(255,255,255,.35); color: rgba(238,230,252,.9); background: rgba(255,255,255,.05); }
+    .cat-tab.active { background: var(--coral); color: #fff; border-color: var(--coral); }
+    .cat-tab-icon { font-size: .9rem; }
+
+    /* ── Category section ── */
+    .cat-section { display: none; }
+    .cat-section.visible { display: block; }
+    .cat-header { margin-bottom: 1.6rem; }
+    .cat-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: rgba(238,230,252,.9); margin-bottom: .2rem; }
+    .cat-tagline { font-size: .82rem; color: rgba(238,230,252,.4); font-weight: 300; font-style: italic; }
+
+    /* ── Sound grid ── */
+    .sounds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 3rem; }
+
+    /* ── Sound card ── */
+    .sound-card {
+      position: relative;
+      background: rgba(255,255,255,.06);
+      border: 1.5px solid rgba(255,255,255,.11);
+      border-radius: 14px;
+      padding: 1.3rem 1.2rem 1.1rem;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+      user-select: none;
+    }
+    .sound-card:hover { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22); }
+    .sound-card.active {
+      background: rgba(224,123,106,.13);
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px rgba(224,123,106,.18), 0 4px 24px rgba(224,123,106,.12);
+    }
+    .sound-card.loading { opacity: .55; cursor: wait; }
+
+    .sc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: .8rem; }
+    .sc-play { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .2s; }
+    .sound-card:hover .sc-play { border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.13); }
+    .sound-card.active .sc-play { background: var(--coral); border-color: var(--coral); }
+    .sc-play svg { color: rgba(238,230,252,.65); transition: color .2s; }
+    .sound-card:hover .sc-play svg { color: rgba(238,230,252,.9); }
+    .sound-card.active .sc-play svg { color: #fff; }
+
+    .sc-waves { display: flex; align-items: center; gap: 2px; height: 16px; }
+    .sc-waves span { display: block; width: 2.5px; border-radius: 2px; background: var(--coral); opacity: 0; transition: opacity .3s; }
+    .sc-waves span:nth-child(1) { height: 6px; }
+    .sc-waves span:nth-child(2) { height: 12px; }
+    .sc-waves span:nth-child(3) { height: 9px; }
+    .sc-waves span:nth-child(4) { height: 14px; }
+    .sc-waves span:nth-child(5) { height: 7px; }
+    .sound-card.active .sc-waves span { opacity: .8; animation: wave 1.2s ease-in-out infinite alternate; }
+    .sound-card.active .sc-waves span:nth-child(2) { animation-delay: .15s; }
+    .sound-card.active .sc-waves span:nth-child(3) { animation-delay: .3s; }
+    .sound-card.active .sc-waves span:nth-child(4) { animation-delay: .1s; }
+    .sound-card.active .sc-waves span:nth-child(5) { animation-delay: .25s; }
+    @keyframes wave { from { transform: scaleY(.6); } to { transform: scaleY(1.2); } }
+
+    .sc-name { font-size: .9rem; font-weight: 400; color: rgba(238,230,252,.92); margin-bottom: .28rem; line-height: 1.3; }
+    .sc-desc { font-size: .76rem; color: rgba(238,230,252,.48); font-weight: 300; line-height: 1.55; }
+
+    /* ── Volume slider ── */
+    .sc-volume { margin-top: 1rem; display: none; align-items: center; gap: .6rem; }
+    .sound-card.active .sc-volume { display: flex; }
+    .sc-volume svg { color: rgba(238,230,252,.4); flex-shrink: 0; }
+    .vol-slider {
+      flex: 1; -webkit-appearance: none; appearance: none;
+      height: 3px; border-radius: 2px;
+      background: linear-gradient(to right, var(--coral) var(--val, 70%), rgba(255,255,255,.15) var(--val, 70%));
+      outline: none; cursor: pointer;
+    }
+    .vol-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--coral); cursor: pointer; transition: transform .15s; box-shadow: 0 0 6px rgba(224,123,106,.5); }
+    .vol-slider::-webkit-slider-thumb:hover { transform: scale(1.25); }
+    .vol-slider::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--coral); cursor: pointer; border: none; }
+
+    /* ── Now playing dock ── */
+    .now-playing-dock {
+      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: rgba(224,123,106,.18); backdrop-filter: blur(20px);
+      border: 1px solid rgba(224,123,106,.35);
+      color: rgba(238,230,252,.9);
+      border-radius: 100px; padding: .7rem .7rem .7rem 1.4rem;
+      display: flex; align-items: center; gap: 1rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+      z-index: 100; white-space: nowrap;
+      font-size: .82rem; font-weight: 300;
+    }
+    .now-playing-dock.visible { transform: translateX(-50%) translateY(0); }
+    .dock-label { display: flex; align-items: center; gap: .55rem; }
+    .dock-dots { display: flex; gap: 3px; align-items: center; }
+    .dock-dots span { display: block; width: 3px; height: 3px; border-radius: 50%; background: var(--coral); animation: pulse 1.4s ease-in-out infinite; }
+    .dock-dots span:nth-child(2) { animation-delay: .2s; }
+    .dock-dots span:nth-child(3) { animation-delay: .4s; }
+    @keyframes pulse { 0%,100% { opacity: .3; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.5); } }
+    .dock-stop {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      color: rgba(238,230,252,.8); border-radius: 100px;
+      padding: .45rem 1rem; font-family: 'DM Sans', sans-serif;
+      font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
+      cursor: pointer; transition: all .2s; font-weight: 400;
+    }
+    .dock-stop:hover { background: rgba(255,255,255,.22); color: rgba(238,230,252,1); }
+
+    /* ── Intro prompt ── */
+    .tonight-prompt {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px; padding: 1.6rem 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+    .tonight-q { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: rgba(238,230,252,.9); margin-bottom: .4rem; }
+    .tonight-sub { font-size: .82rem; color: rgba(238,230,252,.4); font-weight: 300; }
+    .tonight-hints { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+    .tonight-hint {
+      padding: .32rem .9rem; border-radius: 100px; font-size: .75rem;
+      background: rgba(255,255,255,.07); color: rgba(238,230,252,.65);
+      cursor: pointer; border: 1px solid rgba(255,255,255,.14);
+      transition: all .18s; font-weight: 300;
+    }
+    .tonight-hint:hover { background: var(--coral); color: #fff; border-color: var(--coral); }
+
+    @media (max-width: 900px) { .app-layout { grid-template-columns: 1fr; } aside { display: none; } }
+    @media (max-width: 680px) { .sounds-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 420px) { .sounds-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="app-layout">
+  <aside id="sidebar">
+    <a class="aside-logo" href="index.html">Unfinished,<br>After Hours</a>
+    <div class="nav-section">
+      <div class="nav-section-label">Main</div>
+      <a class="nav-link" href="dashboard.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard</a>
+      <a class="nav-link" href="conversation.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Have a Conversation</a>
+      <a class="nav-link" href="resets.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Resets</a>
+      <a class="nav-link active" href="atmosphere.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        Atmosphere</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Tools</div>
+      <a class="nav-link" href="todo.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Soft To-Do</a>
+      <a class="nav-link" href="journal.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Journal Space</a>
+      <a class="nav-link" href="letters.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Unsent Letters</a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Account</div>
+      <a class="nav-link upgrade-link" id="upgrade-nav-link" href="upgrade.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        After Hours+</a>
+      <a class="nav-link" href="profile.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        My Profile</a>
+    </div>
+    <div class="aside-bottom">
+      <button class="signout-btn" id="signout-btn">Sign out</button>
+      <div class="profile-pill">
+        <div class="profile-avatar" id="profile-avatar">?</div>
+        <div><div class="profile-name" id="profile-name">You</div><div class="profile-tag" id="profile-tag">—</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="page-main">
+    <div class="page-wrap">
+      <div class="page-header">
+        <p class="eyebrow">Soundscapes</p>
+        <h1 class="page-title">Atmosphere</h1>
+        <p class="page-sub">Layer sounds into a space that feels like yours. No wrong combinations.</p>
+      </div>
+
+      <div class="tonight-prompt">
+        <p class="tonight-q">Where do you want to disappear tonight?</p>
+        <p style="font-size:.82rem;color:var(--muted);font-weight:300;">Pick a mood or browse by category below.</p>
+        <div class="tonight-hints">
+          <button class="tonight-hint" onclick="loadMood('late-night')">Late night, can't sleep</button>
+          <button class="tonight-hint" onclick="loadMood('focus')">Trying to focus</button>
+          <button class="tonight-hint" onclick="loadMood('overwhelmed')">Feeling overwhelmed</button>
+          <button class="tonight-hint" onclick="loadMood('cozy')">Just want something cozy</button>
+          <button class="tonight-hint" onclick="loadMood('outside')">Wish I was outside</button>
+        </div>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div id="categorySections"></div>
+    </div>
+  </div>
+</div>
+
+<div class="now-playing-dock" id="nowPlayingDock">
+  <div class="dock-label">
+    <div class="dock-dots"><span></span><span></span><span></span></div>
+    <span id="dockText">1 layer playing</span>
+  </div>
+  <button class="dock-stop" onclick="stopAll()">Stop all</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/db.js"></script>
+<script src="js/main.js"></script>
+<script src="js/audio-catalog.js"></script>
+<script>
+(function() {
+  var audioElements = {};   // id → HTMLAudioElement
+  var activeSounds  = {};   // id → true
+  var currentCat    = 'rain';
+
+  /* ── Mood presets ── */
+  var MOODS = {
+    'late-night':   ['distant-train', 'boiler', 'soft-rain'],
+    'focus':        ['library', 'soft-rain-gutter', 'typing'],
+    'overwhelmed':  ['heartbeat-61', 'greenhouse', 'soft-rain'],
+    'cozy':         ['fireplace', 'soft-rain', 'tea'],
+    'outside':      ['creek-dusk', 'cicadas', 'mountain-wind']
+  };
+
+  window.loadMood = function(key) {
+    stopAll();
+    var ids = MOODS[key] || [];
+    ids.forEach(function(id) {
+      var cat = findCat(id);
+      if (cat) activateSound(id, cat, 0.6);
+    });
+    updateDock();
+  };
+
+  function findCat(id) {
+    for (var cat in AUDIO_CATALOG) {
+      var found = AUDIO_CATALOG[cat].sounds.find(function(s){ return s.id === id; });
+      if (found) return cat;
+    }
+    return null;
+  }
+
+  /* ── Build UI ── */
+  function buildUI() {
+    var tabsEl = document.getElementById('categoryTabs');
+    var sectEl = document.getElementById('categorySections');
+
+    Object.keys(AUDIO_CATALOG).forEach(function(catKey, i) {
+      var cat = AUDIO_CATALOG[catKey];
+
+      /* tab */
+      var tab = document.createElement('button');
+      tab.className = 'cat-tab' + (i === 0 ? ' active' : '');
+      tab.dataset.cat = catKey;
+      tab.innerHTML = '<span class="cat-tab-icon">' + cat.icon + '</span>' + cat.label;
+      tab.addEventListener('click', function() { switchCat(catKey); });
+      tabsEl.appendChild(tab);
+
+      /* section */
+      var sec = document.createElement('div');
+      sec.className = 'cat-section' + (i === 0 ? ' visible' : '');
+      sec.id = 'sec-' + catKey;
+
+      var header = '<div class="cat-header"><h2 class="cat-title">' + cat.label + '</h2><p class="cat-tagline">' + cat.tagline + '</p></div>';
+      var grid = '<div class="sounds-grid" id="grid-' + catKey + '">';
+      cat.sounds.forEach(function(sound) {
+        grid += buildCard(sound);
+      });
+      grid += '</div>';
+
+      sec.innerHTML = header + grid;
+      sectEl.appendChild(sec);
+    });
+
+    /* attach card click events */
+    document.querySelectorAll('.sound-card').forEach(function(card) {
+      card.addEventListener('click', function(e) {
+        if (e.target.classList.contains('vol-slider')) return;
+        var id  = card.dataset.id;
+        var cat = card.dataset.cat;
+        toggleSound(id, cat, card);
+      });
+    });
+
+    document.querySelectorAll('.vol-slider').forEach(function(slider) {
+      slider.addEventListener('input', function() {
+        var id  = slider.dataset.id;
+        var val = parseFloat(slider.value) / 100;
+        slider.style.setProperty('--val', slider.value + '%');
+        if (audioElements[id]) audioElements[id].volume = val;
+      });
+      slider.addEventListener('click', function(e){ e.stopPropagation(); });
+    });
+  }
+
+  function buildCard(sound) {
+    return '<div class="sound-card" data-id="' + sound.id + '" data-cat="' + findCatForBuild(sound.id) + '">' +
+      '<div class="sc-top">' +
+        '<button class="sc-play" aria-label="Play ' + sound.label + '">' +
+          '<svg width="10" height="11" viewBox="0 0 10 11" fill="currentColor"><path d="M2 1.5l7 4-7 4V1.5z"/></svg>' +
+        '</button>' +
+        '<div class="sc-waves"><span></span><span></span><span></span><span></span><span></span></div>' +
+      '</div>' +
+      '<p class="sc-name">' + sound.label + '</p>' +
+      '<p class="sc-desc">' + sound.desc + '</p>' +
+      '<div class="sc-volume">' +
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>' +
+        '<input class="vol-slider" type="range" min="0" max="100" value="70" data-id="' + sound.id + '" style="--val:70%">' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* precompute cat for cards */
+  var _catMap = {};
+  Object.keys(AUDIO_CATALOG).forEach(function(k){
+    AUDIO_CATALOG[k].sounds.forEach(function(s){ _catMap[s.id] = k; });
+  });
+  function findCatForBuild(id){ return _catMap[id] || ''; }
+
+  /* ── Category switching ── */
+  function switchCat(key) {
+    currentCat = key;
+    document.querySelectorAll('.cat-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.cat === key); });
+    document.querySelectorAll('.cat-section').forEach(function(s){ s.classList.toggle('visible', s.id === 'sec-' + key); });
+  }
+
+  /* ── Sound control ── */
+  function toggleSound(id, cat, card) {
+    if (activeSounds[id]) {
+      deactivateSound(id);
+    } else {
+      activateSound(id, cat, 0.7);
+    }
+    updateDock();
+  }
+
+  function activateSound(id, cat, vol) {
+    /* find file */
+    var sound = null;
+    var catData = AUDIO_CATALOG[cat || _catMap[id]];
+    if (catData) sound = catData.sounds.find(function(s){ return s.id === id; });
+    if (!sound) return;
+
+    if (!audioElements[id]) {
+      var el = new Audio(sound.file);
+      el.loop = true;
+      el.volume = vol || 0.7;
+      audioElements[id] = el;
+    }
+
+    var card = document.querySelector('.sound-card[data-id="' + id + '"]');
+    if (card) card.classList.add('loading');
+
+    audioElements[id].volume = vol || 0.7;
+    var playPromise = audioElements[id].play();
+    if (playPromise !== undefined) {
+      playPromise.then(function() {
+        activeSounds[id] = true;
+        if (card) {
+          card.classList.remove('loading');
+          card.classList.add('active');
+          var slider = card.querySelector('.vol-slider');
+          if (slider) {
+            slider.value = Math.round((vol || 0.7) * 100);
+            slider.style.setProperty('--val', slider.value + '%');
+          }
+        }
+      }).catch(function(err) {
+        if (card) card.classList.remove('loading');
+        console.warn('Audio play failed:', err);
+      });
+    } else {
+      activeSounds[id] = true;
+      if (card) { card.classList.remove('loading'); card.classList.add('active'); }
+    }
+  }
+
+  function deactivateSound(id) {
+    if (audioElements[id]) {
+      fadeOut(audioElements[id], function() {
+        audioElements[id].pause();
+        audioElements[id].currentTime = 0;
+      });
+    }
+    delete activeSounds[id];
+    var card = document.querySelector('.sound-card[data-id="' + id + '"]');
+    if (card) card.classList.remove('active');
+  }
+
+  function fadeOut(audio, cb) {
+    var start = audio.volume;
+    var step  = start / 15;
+    var tick  = setInterval(function() {
+      if (audio.volume <= step) { clearInterval(tick); audio.volume = start; cb(); }
+      else { audio.volume = Math.max(0, audio.volume - step); }
+    }, 30);
+  }
+
+  window.stopAll = function() {
+    Object.keys(activeSounds).forEach(function(id) { deactivateSound(id); });
+    activeSounds = {};
+    updateDock();
+  };
+
+  /* ── Dock ── */
+  function updateDock() {
+    var count = Object.keys(activeSounds).length;
+    var dock  = document.getElementById('nowPlayingDock');
+    var text  = document.getElementById('dockText');
+    if (count > 0) {
+      dock.classList.add('visible');
+      text.textContent = count + ' layer' + (count !== 1 ? 's' : '') + ' playing';
+    } else {
+      dock.classList.remove('visible');
+    }
+  }
+
+  /* ── Init ── */
+  document.addEventListener('DOMContentLoaded', function() {
+    if (typeof requireAuth === 'function' && !requireAuth()) return;
+    buildUI();
+
+    /* re-attach card clicks after buildUI */
+    document.querySelectorAll('.sound-card').forEach(function(card) {
+      card.addEventListener('click', function(e) {
+        if (e.target.classList.contains('vol-slider')) return;
+        var id  = card.dataset.id;
+        var cat = card.dataset.cat;
+        toggleSound(id, cat, card);
+      });
+    });
+    document.querySelectorAll('.vol-slider').forEach(function(slider) {
+      slider.addEventListener('input', function() {
+        var id  = slider.dataset.id;
+        var val = parseFloat(slider.value) / 100;
+        slider.style.setProperty('--val', slider.value + '%');
+        if (audioElements[id]) audioElements[id].volume = val;
+      });
+      slider.addEventListener('click', function(e){ e.stopPropagation(); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
