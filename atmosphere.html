@@ -83,9 +83,9 @@
     }
     .sound-card:hover { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22); }
     .sound-card.active {
-      background: rgba(224,123,106,.13);
+      background: color-mix(in srgb, var(--coral) 14%, transparent);
       border-color: var(--coral);
-      box-shadow: 0 0 0 3px rgba(224,123,106,.18), 0 4px 24px rgba(224,123,106,.12);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--coral) 22%, transparent), 0 4px 24px color-mix(in srgb, var(--coral) 14%, transparent);
     }
     .sound-card.loading { opacity: .55; cursor: wait; }
 
@@ -124,15 +124,15 @@
       background: linear-gradient(to right, var(--coral) var(--val, 70%), rgba(255,255,255,.15) var(--val, 70%));
       outline: none; cursor: pointer;
     }
-    .vol-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--coral); cursor: pointer; transition: transform .15s; box-shadow: 0 0 6px rgba(224,123,106,.5); }
+    .vol-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--coral); cursor: pointer; transition: transform .15s; box-shadow: 0 0 6px color-mix(in srgb, var(--coral) 55%, transparent); }
     .vol-slider::-webkit-slider-thumb:hover { transform: scale(1.25); }
     .vol-slider::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--coral); cursor: pointer; border: none; }
 
     /* ── Now playing dock ── */
     .now-playing-dock {
       position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(100px);
-      background: rgba(224,123,106,.18); backdrop-filter: blur(20px);
-      border: 1px solid rgba(224,123,106,.35);
+      background: color-mix(in srgb, var(--coral) 20%, rgba(16,11,28,.85)); backdrop-filter: blur(20px);
+      border: 1px solid color-mix(in srgb, var(--coral) 40%, transparent);
       color: rgba(238,230,252,.9);
       border-radius: 100px; padding: .7rem .7rem .7rem 1.4rem;
       display: flex; align-items: center; gap: 1rem;
@@ -174,6 +174,70 @@
       transition: all .18s; font-weight: 300;
     }
     .tonight-hint:hover { background: var(--coral); color: #fff; border-color: var(--coral); }
+
+    /* ── Paywall gate ── */
+    .paywall-gate {
+      display: none; position: absolute; inset: 0; z-index: 10;
+      align-items: center; justify-content: center;
+      padding: 2rem;
+      background: linear-gradient(to bottom, rgba(16,11,28,.5) 0%, rgba(16,11,28,.96) 35%);
+    }
+    .paywall-gate.show { display: flex; }
+    .paywall-card {
+      background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.14);
+      border-radius: 22px; padding: 2.8rem 2.4rem 2.4rem;
+      max-width: 440px; width: 100%; text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 64px rgba(0,0,0,.5);
+    }
+    .paywall-icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: color-mix(in srgb, var(--coral) 18%, transparent);
+      border: 1.5px solid color-mix(in srgb, var(--coral) 35%, transparent);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.4rem; font-size: 1.4rem;
+    }
+    .paywall-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 400;
+      color: rgba(238,230,252,.95); line-height: 1.2; margin-bottom: .6rem;
+    }
+    .paywall-sub {
+      font-size: .88rem; color: rgba(238,230,252,.5); font-weight: 300;
+      line-height: 1.7; margin-bottom: 1.8rem;
+    }
+    .paywall-features {
+      display: flex; flex-direction: column; gap: .55rem;
+      margin-bottom: 2rem; text-align: left;
+    }
+    .paywall-feature {
+      display: flex; align-items: flex-start; gap: .65rem;
+      font-size: .82rem; color: rgba(238,230,252,.65); font-weight: 300; line-height: 1.5;
+    }
+    .paywall-feature::before {
+      content: ''; display: block; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--coral); flex-shrink: 0; margin-top: .42rem;
+    }
+    .paywall-btn {
+      display: block; width: 100%;
+      background: var(--coral); color: #fff; border: none;
+      border-radius: 100px; padding: .9rem 1.5rem;
+      font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 500;
+      letter-spacing: .05em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: opacity .2s, transform .15s;
+    }
+    .paywall-btn:hover { opacity: .88; transform: translateY(-1px); }
+    .paywall-note {
+      font-size: .74rem; color: rgba(238,230,252,.3); margin-top: .9rem;
+      font-weight: 300; line-height: 1.5;
+    }
+
+    /* content area position context for gate */
+    .page-main { position: relative; }
+
+    /* blur the content behind the gate */
+    .paywall-gate.show ~ * .page-wrap,
+    .page-main.locked .page-wrap { filter: blur(3px); pointer-events: none; }
 
     @media (max-width: 900px) { .app-layout { grid-template-columns: 1fr; } aside { display: none; } }
     @media (max-width: 680px) { .sounds-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -229,7 +293,24 @@
     </div>
   </aside>
 
-  <div class="page-main">
+  <div class="page-main" id="pageMain">
+    <!-- Paywall gate — shown for free users -->
+    <div class="paywall-gate" id="paywallGate">
+      <div class="paywall-card">
+        <div class="paywall-icon">🎧</div>
+        <h2 class="paywall-title">Atmosphere is part of After Hours+</h2>
+        <p class="paywall-sub">Layer ambient soundscapes — rain, café, 2AM, nature — into a space that feels like yours. Your nervous system will notice.</p>
+        <div class="paywall-features">
+          <div class="paywall-feature">33 layered soundscapes across 6 emotional categories</div>
+          <div class="paywall-feature">Mood presets: late night, focus, overwhelmed, cozy, outside</div>
+          <div class="paywall-feature">Per-track volume mixing — no two atmospheres are the same</div>
+          <div class="paywall-feature">Adaptive to your color theme</div>
+        </div>
+        <a class="paywall-btn" href="upgrade.html">Unlock After Hours+ →</a>
+        <p class="paywall-note">Includes Atmosphere, unlimited Resets, Audio Packs, and more.</p>
+      </div>
+    </div>
+
     <div class="page-wrap">
       <div class="page-header">
         <p class="eyebrow">Soundscapes</p>
@@ -269,36 +350,35 @@
 <script src="js/audio-catalog.js"></script>
 <script>
 (function() {
-  var audioElements = {};   // id → HTMLAudioElement
-  var activeSounds  = {};   // id → true
-  var currentCat    = 'rain';
+  var audioElements = {};
+  var activeSounds  = {};
 
   /* ── Mood presets ── */
   var MOODS = {
-    'late-night':   ['distant-train', 'boiler', 'soft-rain'],
-    'focus':        ['library', 'soft-rain-gutter', 'typing'],
-    'overwhelmed':  ['heartbeat-61', 'greenhouse', 'soft-rain'],
-    'cozy':         ['fireplace', 'soft-rain', 'tea'],
-    'outside':      ['creek-dusk', 'cicadas', 'mountain-wind']
+    'late-night':  ['distant-train', 'boiler', 'soft-rain'],
+    'focus':       ['library', 'soft-rain-gutter', 'typing'],
+    'overwhelmed': ['heartbeat-61', 'greenhouse', 'soft-rain'],
+    'cozy':        ['fireplace', 'soft-rain', 'tea'],
+    'outside':     ['creek-dusk', 'cicadas', 'mountain-wind']
   };
 
+  /* precompute id → category map */
+  var _catMap = {};
+  Object.keys(AUDIO_CATALOG).forEach(function(k){
+    AUDIO_CATALOG[k].sounds.forEach(function(s){ _catMap[s.id] = k; });
+  });
+
+  function findCat(id) { return _catMap[id] || null; }
+
+  /* ── Mood loader — optimistic activeSounds so dock updates immediately ── */
   window.loadMood = function(key) {
     stopAll();
     var ids = MOODS[key] || [];
     ids.forEach(function(id) {
-      var cat = findCat(id);
-      if (cat) activateSound(id, cat, 0.6);
+      if (findCat(id)) activateSound(id, 0.6);
     });
     updateDock();
   };
-
-  function findCat(id) {
-    for (var cat in AUDIO_CATALOG) {
-      var found = AUDIO_CATALOG[cat].sounds.find(function(s){ return s.id === id; });
-      if (found) return cat;
-    }
-    return null;
-  }
 
   /* ── Build UI ── */
   function buildUI() {
@@ -308,7 +388,6 @@
     Object.keys(AUDIO_CATALOG).forEach(function(catKey, i) {
       var cat = AUDIO_CATALOG[catKey];
 
-      /* tab */
       var tab = document.createElement('button');
       tab.className = 'cat-tab' + (i === 0 ? ' active' : '');
       tab.dataset.cat = catKey;
@@ -316,45 +395,38 @@
       tab.addEventListener('click', function() { switchCat(catKey); });
       tabsEl.appendChild(tab);
 
-      /* section */
       var sec = document.createElement('div');
       sec.className = 'cat-section' + (i === 0 ? ' visible' : '');
       sec.id = 'sec-' + catKey;
 
-      var header = '<div class="cat-header"><h2 class="cat-title">' + cat.label + '</h2><p class="cat-tagline">' + cat.tagline + '</p></div>';
       var grid = '<div class="sounds-grid" id="grid-' + catKey + '">';
-      cat.sounds.forEach(function(sound) {
-        grid += buildCard(sound);
-      });
+      cat.sounds.forEach(function(sound) { grid += buildCard(sound); });
       grid += '</div>';
 
-      sec.innerHTML = header + grid;
+      sec.innerHTML = '<div class="cat-header"><h2 class="cat-title">' + cat.label +
+        '</h2><p class="cat-tagline">' + cat.tagline + '</p></div>' + grid;
       sectEl.appendChild(sec);
     });
 
-    /* attach card click events */
+    /* single attachment of all card & slider events */
     document.querySelectorAll('.sound-card').forEach(function(card) {
       card.addEventListener('click', function(e) {
         if (e.target.classList.contains('vol-slider')) return;
-        var id  = card.dataset.id;
-        var cat = card.dataset.cat;
-        toggleSound(id, cat, card);
+        toggleSound(card.dataset.id);
       });
     });
-
     document.querySelectorAll('.vol-slider').forEach(function(slider) {
       slider.addEventListener('input', function() {
-        var id  = slider.dataset.id;
         var val = parseFloat(slider.value) / 100;
         slider.style.setProperty('--val', slider.value + '%');
-        if (audioElements[id]) audioElements[id].volume = val;
+        if (audioElements[slider.dataset.id]) audioElements[slider.dataset.id].volume = val;
       });
-      slider.addEventListener('click', function(e){ e.stopPropagation(); });
+      slider.addEventListener('click', function(e) { e.stopPropagation(); });
     });
   }
 
   function buildCard(sound) {
-    return '<div class="sound-card" data-id="' + sound.id + '" data-cat="' + findCatForBuild(sound.id) + '">' +
+    return '<div class="sound-card" data-id="' + sound.id + '">' +
       '<div class="sc-top">' +
         '<button class="sc-play" aria-label="Play ' + sound.label + '">' +
           '<svg width="10" height="11" viewBox="0 0 10 11" fill="currentColor"><path d="M2 1.5l7 4-7 4V1.5z"/></svg>' +
@@ -362,7 +434,7 @@
         '<div class="sc-waves"><span></span><span></span><span></span><span></span><span></span></div>' +
       '</div>' +
       '<p class="sc-name">' + sound.label + '</p>' +
-      '<p class="sc-desc">' + sound.desc + '</p>' +
+      '<p class="sc-desc">' + (sound.desc || '') + '</p>' +
       '<div class="sc-volume">' +
         '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>' +
         '<input class="vol-slider" type="range" min="0" max="100" value="70" data-id="' + sound.id + '" style="--val:70%">' +
@@ -370,88 +442,69 @@
     '</div>';
   }
 
-  /* precompute cat for cards */
-  var _catMap = {};
-  Object.keys(AUDIO_CATALOG).forEach(function(k){
-    AUDIO_CATALOG[k].sounds.forEach(function(s){ _catMap[s.id] = k; });
-  });
-  function findCatForBuild(id){ return _catMap[id] || ''; }
-
   /* ── Category switching ── */
   function switchCat(key) {
-    currentCat = key;
     document.querySelectorAll('.cat-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.cat === key); });
     document.querySelectorAll('.cat-section').forEach(function(s){ s.classList.toggle('visible', s.id === 'sec-' + key); });
   }
 
   /* ── Sound control ── */
-  function toggleSound(id, cat, card) {
-    if (activeSounds[id]) {
-      deactivateSound(id);
-    } else {
-      activateSound(id, cat, 0.7);
-    }
+  function toggleSound(id) {
+    if (activeSounds[id]) { deactivateSound(id); } else { activateSound(id, 0.7); }
     updateDock();
   }
 
-  function activateSound(id, cat, vol) {
-    /* find file */
-    var sound = null;
-    var catData = AUDIO_CATALOG[cat || _catMap[id]];
-    if (catData) sound = catData.sounds.find(function(s){ return s.id === id; });
+  function activateSound(id, vol) {
+    var catData = AUDIO_CATALOG[_catMap[id]];
+    if (!catData) return;
+    var sound = catData.sounds.find(function(s){ return s.id === id; });
     if (!sound) return;
 
+    /* URL-encode path so spaces/special chars don't break Audio() */
     if (!audioElements[id]) {
-      var el = new Audio(sound.file);
-      el.loop = true;
+      var el = new Audio(encodeURI(sound.file));
+      el.loop  = true;
       el.volume = vol || 0.7;
       audioElements[id] = el;
     }
 
     var card = document.querySelector('.sound-card[data-id="' + id + '"]');
-    if (card) card.classList.add('loading');
-
     audioElements[id].volume = vol || 0.7;
+
+    /* optimistic update — dock reflects intent immediately */
+    activeSounds[id] = true;
+    if (card) {
+      card.classList.remove('loading');
+      card.classList.add('active');
+      var slider = card.querySelector('.vol-slider');
+      if (slider) {
+        slider.value = Math.round((vol || 0.7) * 100);
+        slider.style.setProperty('--val', slider.value + '%');
+      }
+    }
+    updateDock();
+
     var playPromise = audioElements[id].play();
     if (playPromise !== undefined) {
-      playPromise.then(function() {
-        activeSounds[id] = true;
-        if (card) {
-          card.classList.remove('loading');
-          card.classList.add('active');
-          var slider = card.querySelector('.vol-slider');
-          if (slider) {
-            slider.value = Math.round((vol || 0.7) * 100);
-            slider.style.setProperty('--val', slider.value + '%');
-          }
-        }
-      }).catch(function(err) {
-        if (card) card.classList.remove('loading');
-        console.warn('Audio play failed:', err);
+      playPromise.catch(function(err) {
+        /* revert on failure */
+        delete activeSounds[id];
+        if (card) card.classList.remove('active', 'loading');
+        updateDock();
+        console.warn('Audio play failed [' + id + ']:', err.message);
       });
-    } else {
-      activeSounds[id] = true;
-      if (card) { card.classList.remove('loading'); card.classList.add('active'); }
     }
   }
 
   function deactivateSound(id) {
-    if (audioElements[id]) {
-      fadeOut(audioElements[id], function() {
-        audioElements[id].pause();
-        audioElements[id].currentTime = 0;
-      });
-    }
     delete activeSounds[id];
     var card = document.querySelector('.sound-card[data-id="' + id + '"]');
     if (card) card.classList.remove('active');
-  }
-
-  function fadeOut(audio, cb) {
-    var start = audio.volume;
-    var step  = start / 15;
-    var tick  = setInterval(function() {
-      if (audio.volume <= step) { clearInterval(tick); audio.volume = start; cb(); }
+    if (!audioElements[id]) return;
+    var audio = audioElements[id];
+    var start = audio.volume, step = start / 15;
+    var tick = setInterval(function() {
+      if (audio.volume <= step) { clearInterval(tick); audio.volume = start; audio.pause(); audio.currentTime = 0; }
       else { audio.volume = Math.max(0, audio.volume - step); }
     }, 30);
   }
@@ -467,37 +520,28 @@
     var count = Object.keys(activeSounds).length;
     var dock  = document.getElementById('nowPlayingDock');
     var text  = document.getElementById('dockText');
-    if (count > 0) {
-      dock.classList.add('visible');
-      text.textContent = count + ' layer' + (count !== 1 ? 's' : '') + ' playing';
-    } else {
-      dock.classList.remove('visible');
-    }
+    if (!dock) return;
+    dock.classList.toggle('visible', count > 0);
+    if (text) text.textContent = count + ' layer' + (count !== 1 ? 's' : '') + ' playing';
   }
 
   /* ── Init ── */
   document.addEventListener('DOMContentLoaded', function() {
     if (typeof requireAuth === 'function' && !requireAuth()) return;
-    buildUI();
 
-    /* re-attach card clicks after buildUI */
-    document.querySelectorAll('.sound-card').forEach(function(card) {
-      card.addEventListener('click', function(e) {
-        if (e.target.classList.contains('vol-slider')) return;
-        var id  = card.dataset.id;
-        var cat = card.dataset.cat;
-        toggleSound(id, cat, card);
-      });
-    });
-    document.querySelectorAll('.vol-slider').forEach(function(slider) {
-      slider.addEventListener('input', function() {
-        var id  = slider.dataset.id;
-        var val = parseFloat(slider.value) / 100;
-        slider.style.setProperty('--val', slider.value + '%');
-        if (audioElements[id]) audioElements[id].volume = val;
-      });
-      slider.addEventListener('click', function(e){ e.stopPropagation(); });
-    });
+    /* Paywall: show gate and blur content for free users */
+    var u = (typeof getUser === 'function') ? getUser() : {};
+    if (!(typeof isPlusMember === 'function' ? isPlusMember(u) : u.plus)) {
+      var gate = document.getElementById('paywallGate');
+      var main = document.getElementById('pageMain');
+      if (gate) gate.classList.add('show');
+      if (main) {
+        var wrap = main.querySelector('.page-wrap');
+        if (wrap) wrap.style.cssText = 'filter:blur(4px);pointer-events:none;user-select:none;';
+      }
+    }
+
+    buildUI();
   });
 })();
 </script>
