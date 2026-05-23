@@ -160,6 +160,15 @@ function initSidebar() {
   var ul = document.getElementById('upgrade-nav-link');
   if (ul) ul.style.display = isPlusMember(u) ? 'none' : 'flex';
 
+  // Show Toolkits nav link only for users who have paid (Plus or individual kit purchase)
+  var hasPaidForToolkits = isPlusMember(u) ||
+    (u.toolkits && Array.isArray(u.toolkits) && u.toolkits.length > 0) ||
+    ['kit_guilt', 'kit_deadline', 'kit_plateau', 'bundle_kits'].some(function(k) {
+      return !!localStorage.getItem('uah_purchase_' + k);
+    });
+  var tl = document.getElementById('toolkits-nav-link');
+  if (tl) tl.style.display = hasPaidForToolkits ? 'flex' : 'none';
+
   // Show email verification banner if email not yet confirmed
   if (u.email) checkEmailVerification();
 }
