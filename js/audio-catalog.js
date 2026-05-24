@@ -2,6 +2,8 @@
    Unfinished, After Hours — audio-catalog.js
    All ambient soundscapes, organized by emotional category.
    Sounds marked  free: true  are playable on the free tier.
+   Free tier: Light Window Rain (Rain) + Library Quiet (Café).
+   Everything else unlocks with the Audio Pack or After Hours+.
    ============================================================ */
 
 const AUDIO_CATALOG = {
@@ -10,8 +12,8 @@ const AUDIO_CATALOG = {
     icon: '🌧',
     tagline: 'The one that always works.',
     sounds: [
-      { id: 'light-rain',       label: 'Light Window Rain',  desc: 'Soft rain on glass — barely there, just enough',           file: 'audios/rain/Light window rain.mp3',                                          free: true },
-      { id: 'soft-rain',        label: 'Soft Rain',          desc: 'Minimal and clean, like it just started',                  file: 'audios/rain/soft-rain.wav',                                                  free: true },
+      { id: 'light-rain',       label: 'Light Window Rain',  desc: 'Soft rain on glass — barely there, just enough',           file: 'audios/rain/Light window rain.mp3',            free: true },
+      { id: 'soft-rain',        label: 'Soft Rain',          desc: 'Minimal and clean, like it just started',                  file: 'audios/rain/soft-rain.wav' },
       { id: 'soft-rain-gutter', label: 'Rain & Gutter',      desc: 'Gentle residential night rain with gutter rhythm',         file: 'audios/rain/soft-rain-and-gutter.wav' },
       { id: 'garden-rain',      label: 'Garden Drain',       desc: 'Backyard rain with a slow downpipe drip',                  file: 'audios/rain/downpipe-garden-rain.mp3' },
       { id: 'rain-leaves',      label: 'Rain on Leaves',     desc: 'Soft uneven drops on a campground canopy',                 file: 'audios/rain/rain leaves soft splatty campground.flac' },
@@ -33,7 +35,7 @@ const AUDIO_CATALOG = {
       { id: 'creek-dusk',     label: 'Creek at Dusk',        desc: 'Water, insects, rocks — state park in summer',           file: 'audios/nature/deer-creek-with-cicadas-birds-rocks-state-park.wav' },
       { id: 'cicadas',        label: 'Cicadas',              desc: 'Summer evening, deeply familiar',                        file: 'audios/nature/cicadas.wav' },
       { id: 'bird-walk',      label: 'Walking Through Birds', desc: 'Dusk path, unhurried — birds not performing',           file: 'audios/nature/bird sounds with walking.wav' },
-      { id: 'ocean-coast',    label: 'Ocean Coast',          desc: 'Steady shore under a grey sky',                         file: 'audios/nature/ocean_coast.wav',                                              free: true },
+      { id: 'ocean-coast',    label: 'Ocean Coast',          desc: 'Steady shore under a grey sky',                         file: 'audios/nature/ocean_coast.wav' },
       { id: 'mediterranean',  label: 'Mediterranean Coast',  desc: 'Warm slow waves, the kind you sit with',                file: 'audios/nature/ocean crete.wav' },
       { id: 'mountain-wind',  label: 'Mountain Wind',        desc: 'High altitude, open sky, birds carried by it',          file: 'audios/nature/Rocky mountain wind & birds.mp3' },
       { id: 'frozen-lake',    label: 'Frozen Lake',          desc: 'Winter quiet with ice sounds underneath',               file: 'audios/nature/sweden frozen lake.wav' },
@@ -59,7 +61,7 @@ const AUDIO_CATALOG = {
     tagline: 'Very specific emotional environments.',
     sounds: [
       { id: 'distant-train', label: 'Distant Train',     desc: '2am, somewhere you could be going',                   file: 'audios/2am/train-horn-distant.flac' },
-      { id: 'city-night',    label: 'City at Night',     desc: 'Life still moving, somewhere else',                   file: 'audios/2am/tourists distant vehicles horn cycle luggage drag footsteps.wav', free: true },
+      { id: 'city-night',    label: 'City at Night',     desc: 'Life still moving, somewhere else',                   file: 'audios/2am/tourists distant vehicles horn cycle luggage drag footsteps.wav' },
       { id: 'window-crack',  label: 'Wind at the Glass', desc: "You're sealed in. It's out there.",                   file: 'audios/2am/wind howling thru window crack.mp3' },
       { id: 'boiler',        label: 'The Boiler',        desc: "Building hum — you're not the only one awake",        file: 'audios/2am/water heater boiler running.wav' },
     ]
@@ -71,7 +73,7 @@ const AUDIO_CATALOG = {
     tagline: 'For when the nervous system needs a floor.',
     sounds: [
       { id: 'heartbeat-80', label: 'Heartbeat',       desc: 'Something to sync to — 80 bpm',  file: 'audios/grounding/heartbeat-80bpm.wav' },
-      { id: 'heartbeat-61', label: 'Slow Heartbeat',  desc: 'Resting pace — come back here',  file: 'audios/grounding/heartbeats-61.wav',  free: true },
+      { id: 'heartbeat-61', label: 'Slow Heartbeat',  desc: 'Resting pace — come back here',  file: 'audios/grounding/heartbeats-61.wav' },
     ]
   },
 
@@ -82,7 +84,7 @@ const AUDIO_CATALOG = {
     sounds: [
       { id: 'summer-courts', label: 'Summer Twilight', desc: 'Distant basketball courts at dusk — a whole childhood', file: 'audios/seasonal/campus-basketball-courts-at-twilight.wav' },
       { id: 'autumn-walk',   label: 'Autumn Walk',     desc: 'Leaves underfoot, wind through them',                  file: 'audios/seasonal/slow-walk-in-leaves-with-wind.m4a' },
-      { id: 'fireplace',     label: 'Fireplace',       desc: 'The only light you need tonight',                      file: 'audios/seasonal/fireplace.wav',                                              free: true },
+      { id: 'fireplace',     label: 'Fireplace',       desc: 'The only light you need tonight',                      file: 'audios/seasonal/fireplace.wav' },
     ]
   }
 };
