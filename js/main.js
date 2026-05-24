@@ -71,16 +71,33 @@ function applyTheme(u, sidebarEl) {
   var dp=darken(p,.45),dpm=darken(p,.65),dpl=darken(p,.80);
   var acc=s; if(contrast(acc,[255,255,255])<3) acc=darken(acc,.6);
   var root=document.documentElement;
-  root.style.setProperty('--plum',         rgbStr.apply(null,dp));
-  root.style.setProperty('--plum-mid',     rgbStr.apply(null,dpm));
-  root.style.setProperty('--plum-light',   rgbStr.apply(null,dpl));
-  root.style.setProperty('--coral',        rgbStr.apply(null,acc));
-  root.style.setProperty('--coral-hover',  rgbStr.apply(null,darken(acc,.85)));
-  root.style.setProperty('--warm-white',   rgbStr.apply(null,lighten(p,.92)));
-  root.style.setProperty('--cream',        rgbStr.apply(null,lighten(p,.94)));
-  root.style.setProperty('--muted',        rgbStr.apply(null,lighten(dp,.45)));
-  root.style.setProperty('--text-soft',    rgbStr.apply(null,darken(p,.5)));
-  document.body.style.background = rgbStr.apply(null,lighten(p,.92));
+  var isDark = root.classList.contains('dark');
+
+  // Sidebar and accent colours are the same in both modes
+  root.style.setProperty('--plum',        rgbStr.apply(null,dp));
+  root.style.setProperty('--plum-mid',    rgbStr.apply(null,dpm));
+  root.style.setProperty('--plum-light',  rgbStr.apply(null,dpl));
+  root.style.setProperty('--coral',       rgbStr.apply(null,acc));
+  root.style.setProperty('--coral-hover', rgbStr.apply(null,darken(acc,.85)));
+
+  if (isDark) {
+    // Dark mode: deep tinted backgrounds derived from the adaptive primary
+    var darkBg   = darken(dp, .38);   // very dark tinted bg (warm-white equiv)
+    var darkCard = darken(dp, .52);   // slightly lighter for cards (cream equiv)
+    root.style.setProperty('--warm-white', rgbStr.apply(null,darkBg));
+    root.style.setProperty('--cream',      rgbStr.apply(null,darkCard));
+    // Muted and text-soft shift to readable light tones
+    root.style.setProperty('--muted',      rgbStr.apply(null,lighten(dp,.52)));
+    root.style.setProperty('--text-soft',  rgbStr.apply(null,lighten(dp,.60)));
+    document.body.style.background = rgbStr.apply(null,darkBg);
+  } else {
+    root.style.setProperty('--warm-white', rgbStr.apply(null,lighten(p,.92)));
+    root.style.setProperty('--cream',      rgbStr.apply(null,lighten(p,.94)));
+    root.style.setProperty('--muted',      rgbStr.apply(null,lighten(dp,.45)));
+    root.style.setProperty('--text-soft',  rgbStr.apply(null,darken(p,.5)));
+    document.body.style.background = rgbStr.apply(null,lighten(p,.92));
+  }
+
   if (sidebarEl) sidebarEl.style.background = rgbStr.apply(null,dp);
 }
 

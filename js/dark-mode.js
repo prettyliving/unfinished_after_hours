@@ -34,6 +34,8 @@
     var dark = !document.documentElement.classList.contains('dark');
     try { localStorage.setItem(KEY, dark ? '1' : '0'); } catch (e) {}
     applyDark(dark);
+    /* Re-run adaptive theme so background colours recalculate for the new mode */
+    if (typeof applyTheme === 'function') applyTheme();
   };
 
   /* Follow OS preference changes unless the user made an explicit choice */

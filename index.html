@@ -60,6 +60,10 @@
     .orb-1 { width: 320px; height: 320px; background: var(--lavender); top: -80px; left: -80px; opacity: .35; animation: drift 12s ease-in-out infinite alternate; }
     .orb-2 { width: 200px; height: 200px; background: var(--coral); bottom: 5%; right: 8%; opacity: .18; animation: drift 9s ease-in-out 2s infinite alternate-reverse; }
     .orb-3 { width: 160px; height: 160px; background: var(--sage); top: 50%; left: 5%; opacity: .15; animation: drift 14s ease-in-out 1s infinite alternate; }
+    /* Dark mode: dial orbs way down so the dark background shows through */
+    html.dark .orb-1 { opacity: .06; background: #7b5ea7; }
+    html.dark .orb-2 { opacity: .07; }
+    html.dark .orb-3 { opacity: .05; }
     @keyframes drift {
       from { transform: translate(0, 0) scale(1); }
       to   { transform: translate(30px, 20px) scale(1.08); }
