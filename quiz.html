@@ -546,6 +546,8 @@
     .rg-sign-out:hover { color: var(--text-soft); }
 
   </style>
+  <!-- Dark mode — run before paint to prevent flash -->
+  <script src="js/dark-mode.js"></script>
 </head>
 <body>
 
@@ -1704,5 +1706,8 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- Vercel Analytics + Speed Insights -->
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
+
+<!-- Dark mode floating toggle -->
+<button class="dark-toggle-float" id="dark-mode-btn" onclick="toggleDarkMode()" title="Toggle dark mode" aria-label="Toggle dark mode"><span class="dark-toggle-label">☽</span></button>
 </body>
 </html>

@@ -6,14 +6,18 @@
 (function () {
   var KEY = 'uah_dark';
 
+  function syncBtn(btn, dark) {
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    var label = btn.querySelector('.dark-toggle-label');
+    if (label) label.textContent = dark ? '☀︎' : '☽';
+  }
+
   function applyDark(dark) {
     document.documentElement.classList.toggle('dark', dark);
-    document.querySelectorAll('.dark-toggle').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-      /* swap moon ↔ sun icon label */
-      var label = btn.querySelector('.dark-toggle-label');
-      if (label) label.textContent = dark ? '☀︎' : '☽';
+    /* Update all toggle buttons — .dark-toggle (nav), .dm-sidebar-btn (sidebar), .dark-toggle-float (public) */
+    document.querySelectorAll('.dark-toggle, .dm-sidebar-btn, .dark-toggle-float').forEach(function (btn) {
+      syncBtn(btn, dark);
     });
   }
 

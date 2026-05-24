@@ -221,6 +221,8 @@
     @media(max-width:900px){ .layout{grid-template-columns:1fr} aside{display:none} main{padding:2rem 1.5rem} }
     @media(max-width:600px){ .profile-hero{flex-direction:column;text-align:center} .sub-card-header{flex-direction:column} .sub-detail-item:last-child{display:none} }
   </style>
+  <!-- Dark mode — run before paint to prevent flash -->
+  <script src="js/dark-mode.js"></script>
 </head>
 <body>
 
@@ -269,6 +271,7 @@
     </div>
     <div class="aside-bottom">
       <button class="signout-btn" id="signout-btn">Sign out</button>
+      <button class="dm-sidebar-btn" id="dark-mode-btn" onclick="toggleDarkMode()" title="Toggle dark mode" aria-label="Toggle dark mode"><span class="dark-toggle-label">☽</span></button>
       <div class="profile-pill">
         <div class="profile-avatar" id="profile-avatar">?</div>
         <div>

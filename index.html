@@ -81,21 +81,70 @@
       border-bottom: 1px solid rgba(59,31,58,.06);
       animation: fadeDown .6s ease both;
     }
+    /* ── Dark mode overrides for index.html ── */
     html.dark nav {
-      background: rgba(14,10,26,.9);
+      background: rgba(13,9,23,.92);
       border-bottom-color: rgba(255,255,255,.07);
     }
-    html.dark .nav-logo { color: rgba(237,232,247,.9); }
-    html.dark .nav-links a { color: rgba(196,181,232,.62); }
+    html.dark .nav-logo { color: rgba(237,232,247,.92); }
+    html.dark .nav-links a { color: rgba(196,181,232,.58); }
     html.dark .nav-links a:hover { color: rgba(237,232,247,.9); }
-    html.dark .mobile-menu { background: #0e0a1a; border-top-color: rgba(255,255,255,.08); }
+    html.dark .nav-cta { background: rgba(155,126,201,.9) !important; }
+    html.dark .mobile-menu { background: #0d0917; border-top-color: rgba(255,255,255,.07); }
     html.dark .mobile-menu a { color: rgba(237,232,247,.75); }
+
+    /* Radial background orbs — more subtle on dark */
     html.dark body::before {
       background:
-        radial-gradient(ellipse 70% 60% at 15% 20%, rgba(100,70,160,0.18) 0%, transparent 60%),
-        radial-gradient(ellipse 55% 50% at 85% 75%, rgba(14,10,26,0.6) 0%, transparent 55%),
-        radial-gradient(ellipse 40% 40% at 60% 10%, rgba(45,27,78,0.25) 0%, transparent 50%);
+        radial-gradient(ellipse 70% 60% at 15% 20%, rgba(100,70,180,.14) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 50% at 85% 75%, rgba(45,27,78,.18) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 40% at 60% 10%, rgba(45,27,78,.18) 0%, transparent 50%);
     }
+
+    /* Hero */
+    html.dark .hero-eyebrow, html.dark .hero-eyebrow span { color: rgba(196,181,232,.65); background: transparent; }
+    html.dark .hero-headline { color: rgba(237,232,247,.95); }
+    html.dark .hero-sub { color: rgba(196,181,232,.6); }
+    html.dark .hero-browse { color: rgba(196,181,232,.55); }
+    html.dark .hero-browse:hover { color: rgba(237,232,247,.9); }
+    html.dark .hero-microcopy { color: rgba(196,181,232,.38); }
+    html.dark .hero-tag { background: rgba(255,255,255,.06); color: rgba(196,181,232,.6); border-color: rgba(255,255,255,.1); }
+
+    /* Problem section */
+    html.dark .problem { background: transparent; }
+    html.dark .problem-headline { color: rgba(237,232,247,.92); }
+    html.dark .problem-copy { color: rgba(196,181,232,.58); }
+    html.dark .prob-col--others .prob-list li { color: var(--muted); }
+    html.dark .prob-col--others { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.07); }
+    html.dark .prob-col--center { background: rgba(255,255,255,.03); border-color: rgba(255,255,255,.06); }
+    html.dark .prob-col--us { background: rgba(155,126,201,.07); border-color: rgba(155,126,201,.18); }
+    html.dark .prob-col--us .prob-list li { color: rgba(237,232,247,.82); }
+
+    /* How it works / features */
+    html.dark .features { background: transparent; }
+    html.dark .features-headline, html.dark .features-eyebrow { color: rgba(237,232,247,.92); }
+    html.dark .feat-card { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.08); }
+    html.dark .feat-card:hover { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); }
+    html.dark .feat-title { color: rgba(237,232,247,.9); }
+    html.dark .feat-desc { color: rgba(196,181,232,.58); }
+    html.dark .feat-icon { background: rgba(155,126,201,.15); }
+    html.dark .step-label, html.dark .step-body { color: rgba(196,181,232,.58); }
+    html.dark .step-title { color: rgba(237,232,247,.88); }
+    html.dark .step-num { color: rgba(155,126,201,.5); }
+
+    /* Profiles / cards */
+    html.dark .profiles-headline { color: rgba(237,232,247,.92); }
+    html.dark .profile-card { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.08); }
+    html.dark .profile-card:hover { background: rgba(255,255,255,.07); }
+    html.dark .profile-name { color: rgba(237,232,247,.9); }
+    html.dark .profile-desc { color: rgba(196,181,232,.58); }
+
+    /* Footer */
+    html.dark footer { background: #0d0917; border-top-color: rgba(255,255,255,.07); }
+    html.dark .footer-logo { color: rgba(237,232,247,.8); }
+    html.dark .footer-tagline, html.dark .footer-note { color: rgba(196,181,232,.38); }
+    html.dark .footer-link { color: rgba(196,181,232,.5); }
+    html.dark .footer-link:hover { color: rgba(237,232,247,.8); }
 
     .nav-logo {
       font-family: 'Cormorant Garamond', serif;
@@ -989,5 +1038,6 @@
 <!-- Vercel Analytics + Speed Insights -->
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
+
 </body>
 </html>

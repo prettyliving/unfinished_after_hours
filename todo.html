@@ -64,6 +64,8 @@
     .microcopy{margin-top:2.5rem;text-align:center;color:var(--muted);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1rem}
     @media(max-width:600px){.columns{grid-template-columns:1fr}}
   </style>
+  <!-- Dark mode — run before paint to prevent flash -->
+  <script src="js/dark-mode.js"></script>
 </head>
 <body>
 <div class="app-layout">
@@ -97,6 +99,7 @@
     </div>
     <div class="aside-bottom">
       <button class="signout-btn" id="signout-btn">Sign out</button>
+      <button class="dm-sidebar-btn" id="dark-mode-btn" onclick="toggleDarkMode()" title="Toggle dark mode" aria-label="Toggle dark mode"><span class="dark-toggle-label">☽</span></button>
       <div class="profile-pill">
         <div class="profile-avatar" id="profile-avatar">?</div>
         <div><div class="profile-name" id="profile-name">You</div><div class="profile-tag" id="profile-tag">—</div></div>

@@ -88,6 +88,8 @@
     .safety-crisis strong{color:var(--coral);font-weight:500}
     .safety-dismiss{background:none;border:none;cursor:pointer;font-size:.75rem;color:var(--muted);font-family:'DM Sans',sans-serif;text-decoration:underline}
   </style>
+  <!-- Dark mode — run before paint to prevent flash -->
+  <script src="js/dark-mode.js"></script>
 </head>
 <body>
 
@@ -122,6 +124,7 @@
     </div>
     <div class="aside-bottom">
       <button class="signout-btn" id="signoutBtn">Sign out</button>
+      <button class="dm-sidebar-btn" id="dark-mode-btn" onclick="toggleDarkMode()" title="Toggle dark mode" aria-label="Toggle dark mode"><span class="dark-toggle-label">☽</span></button>
       <div class="profile-pill">
         <div class="profile-avatar" id="profile-avatar">?</div>
         <div>

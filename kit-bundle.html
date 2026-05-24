@@ -37,6 +37,8 @@
     .individual-link{font-size:.75rem;color:var(--muted);text-decoration:none;border:1px solid rgba(59,31,58,.12);border-radius:100px;padding:.3rem .8rem;transition:border-color .2s,color .2s}
     .individual-link:hover{border-color:var(--plum);color:var(--plum)}
   </style>
+  <!-- Dark mode — run before paint to prevent flash -->
+  <script src="js/dark-mode.js"></script>
 </head>
 <body>
 <div class="kit-wrap">
@@ -115,5 +117,8 @@
 <!-- Vercel Analytics + Speed Insights -->
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
+
+<!-- Dark mode floating toggle -->
+<button class="dark-toggle-float" id="dark-mode-btn" onclick="toggleDarkMode()" title="Toggle dark mode" aria-label="Toggle dark mode"><span class="dark-toggle-label">☽</span></button>
 </body>
 </html>

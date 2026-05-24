@@ -215,6 +215,8 @@
     @media (max-width: 900px) { .app-layout { grid-template-columns: 1fr; } aside { display: none; } }
     @media (max-width: 640px) { .kit-header { flex-direction: column; } .kit-actions { flex-direction: row; align-self: stretch; } .prompts-grid { grid-template-columns: 1fr; } .kit-tab { padding: .75rem .8rem; } }
   </style>
+  <!-- Dark mode — run before paint to prevent flash -->
+  <script src="js/dark-mode.js"></script>
 </head>
 <body>
 <div class="app-layout">
@@ -251,6 +253,7 @@
     </div>
     <div class="aside-bottom">
       <button class="signout-btn" id="signout-btn">Sign out</button>
+      <button class="dm-sidebar-btn" id="dark-mode-btn" onclick="toggleDarkMode()" title="Toggle dark mode" aria-label="Toggle dark mode"><span class="dark-toggle-label">☽</span></button>
       <div class="profile-pill">
         <div class="profile-avatar" id="profile-avatar">?</div>
         <div><div class="profile-name" id="profile-name">You</div><div class="profile-tag" id="profile-tag">—</div></div>
