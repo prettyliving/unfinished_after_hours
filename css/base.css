@@ -147,6 +147,42 @@ aside {
 }
 .paywall-cta:hover { background: var(--coral-hover); }
 
+/* ── Dark mode ── */
+/* Overrides light-page variables only — authenticated pages are dark by design */
+html.dark {
+  --warm-white: #0e0a1a;
+  --bg:         #0e0a1a;
+  --cream:      #160f28;
+  --blush:      #160f28;
+  --text:       rgba(237,232,247,.88);
+  --text-soft:  rgba(196,181,232,.62);
+  --muted:      rgba(196,181,232,.42);
+}
+html.dark body { background: var(--warm-white); color: var(--text); }
+
+/* Dark-mode toggle button */
+.dark-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: transparent; border: 1.5px solid rgba(59,31,58,.18);
+  cursor: pointer; font-size: 1rem; line-height: 1;
+  transition: background .2s, border-color .2s;
+  color: var(--text-soft); flex-shrink: 0;
+}
+.dark-toggle:hover { background: rgba(59,31,58,.06); border-color: var(--plum); }
+html.dark .dark-toggle { border-color: rgba(255,255,255,.18); color: rgba(237,232,247,.65); }
+html.dark .dark-toggle:hover { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.35); }
+
+/* Shared element overrides */
+html.dark .btn-outline {
+  color: rgba(237,232,247,.8);
+  border-color: rgba(237,232,247,.22);
+}
+html.dark .btn-outline:hover {
+  border-color: rgba(237,232,247,.5);
+  background: rgba(255,255,255,.05);
+}
+
 @keyframes fadeUp   { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
 @keyframes fadeDown { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
 @keyframes fadeIn   { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }

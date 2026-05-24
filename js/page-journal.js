@@ -138,7 +138,48 @@ document.addEventListener('DOMContentLoaded', function() {
   renderPrompt();
   loadEntries();
 
-  // Show export button for Plus members
+  // Show export button for Plus members — downloads all entries as .txt
   var exportBtn = document.getElementById('exportBtn');
-  if (exportBtn && isPlusMember(u)) exportBtn.style.display = 'inline-flex';
+  if (exportBtn && isPlusMember(u)) {
+    exportBtn.style.display = 'inline-flex';
+    exportBtn.onclick = function() {
+      var lines = ['Unfinished, After Hours — Journal Export', '=' .repeat(42), ''];
+      if (typeof dbGetJournalEntries === 'function' && u.email) {
+        dbGetJournalEntries(200).then(function(res) {
+          var rows = (res.data && res.data.length) ? res.data : entries;
+          rows.forEach(function(e, i) {
+            lines.push('Entry ' + (i + 1) + ' — ' + (e.date || e.created_at || ''));
+            if (e.prompt || e.prompt_text) lines.push('Prompt: ' + (e.prompt || e.prompt_text || ''));
+            lines.push('');
+            lines.push(e.content || e.preview || '');
+            lines.push('', '-'.repeat(40), '');
+          });
+          _downloadTxt(lines.join('\n'));
+        }).catch(function() {
+          entries.forEach(function(e, i) {
+            lines.push('Entry ' + (i + 1) + ' — ' + (e.date || ''));
+            if (e.prompt) lines.push('Prompt: ' + e.prompt);
+            lines.push('', e.preview || '', '', '-'.repeat(40), '');
+          });
+          _downloadTxt(lines.join('\n'));
+        });
+      } else {
+        entries.forEach(function(e, i) {
+          lines.push('Entry ' + (i + 1) + ' — ' + (e.date || ''));
+          if (e.prompt) lines.push('Prompt: ' + e.prompt);
+          lines.push('', e.preview || '', '', '-'.repeat(40), '');
+        });
+        _downloadTxt(lines.join('\n'));
+      }
+    };
+  }
+
+  function _downloadTxt(text) {
+    var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'my-journal-' + new Date().toISOString().slice(0,10) + '.txt';
+    document.body.appendChild(a); a.click();
+    setTimeout(function() { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+  }
 });

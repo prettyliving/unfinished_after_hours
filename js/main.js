@@ -169,6 +169,19 @@ function initSidebar() {
   var tl = document.getElementById('toolkits-nav-link');
   if (tl) tl.style.display = hasPaidForToolkits ? 'flex' : 'none';
 
+  // Dark mode toggle button in sidebar
+  var dm = document.getElementById('dark-mode-btn');
+  if (dm) {
+    var _isDark = document.documentElement.classList.contains('dark');
+    dm.setAttribute('aria-pressed', _isDark ? 'true' : 'false');
+    dm.title = _isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    var _lbl = dm.querySelector('.dark-toggle-label');
+    if (_lbl) _lbl.textContent = _isDark ? '☀︎' : '☽';
+    dm.addEventListener('click', function() {
+      if (typeof toggleDarkMode === 'function') toggleDarkMode();
+    });
+  }
+
   // Show email verification banner if email not yet confirmed
   if (u.email) checkEmailVerification();
 }
