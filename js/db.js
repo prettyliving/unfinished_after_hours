@@ -31,7 +31,7 @@ async function dbSendMagicLink(email) {
   // Always redirect to the live site — localhost can't receive the callback
   var isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
   var host = isLocal
-    ? 'https://unfinished-after-hours-abevecon2-prettylivings-projects.vercel.app'
+    ? 'https://www.unfinishedafter.com'
     : window.location.origin;
   return db.auth.signInWithOtp({
     email: email.toLowerCase().trim(),

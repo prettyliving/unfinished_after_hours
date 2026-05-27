@@ -158,13 +158,17 @@ html.dark {
   --text:       rgba(237,232,247,.88);
   --text-soft:  rgba(196,181,232,.62);
   --muted:      rgba(196,181,232,.40);
-  /* Plum shifts to a lighter readable purple for text use.
+  /* Plum shifts to a lighter readable purple for text/headings on dark bg.
      Authenticated pages override --plum via applyTheme() anyway. */
   --plum:       #9b7ec9;
   --plum-mid:   #b89ed8;
   --plum-light: #cbb8e8;
+  /* --plum-bg stays dark — used for buttons/cards that need a dark plum background */
+  --plum-bg:    #2d1b50;
 }
 html.dark body { background: var(--warm-white); color: var(--text); }
+/* Sidebar stays dark in dark mode (without adaptive theme it uses --plum which is now light) */
+html.dark aside { background: var(--plum-bg); }
 
 /* Cards / inputs that use hardcoded plum-based borders become soft white borders */
 html.dark input, html.dark textarea, html.dark select {
@@ -237,9 +241,25 @@ html.dark .section-label { color: var(--coral); }
 /* Cards/containers that use hardcoded plum-based borders become white-mist */
 html.dark [style*="rgba(59,31,58"] { border-color: rgba(255,255,255,.1) !important; }
 
-/* Authenticated page main content area */
-html.dark .page-main { background: var(--warm-white); }
+/* Authenticated page main content area.
+   !important overrides inline page styles (e.g. atmosphere uses background:var(--plum)) */
+html.dark .page-main { background: var(--warm-white) !important; }
 html.dark .page-title { color: var(--plum); }
+
+/* Elements that use var(--plum) as a DARK background with light text —
+   must use --plum-bg (stays dark) not --plum (which is light in dark mode) */
+html.dark .btn-save,
+html.dark .btn-vault,
+html.dark .btn-submit,
+html.dark .coupon-apply,
+html.dark .msg-user .bubble,
+html.dark .safety-link-primary,
+html.dark .prompt-display { background: var(--plum-bg); }
+html.dark .btn-discard { border-color: rgba(255,255,255,.12); }
+html.dark .save-toast { background: var(--plum-bg); color: var(--cream); }
+html.dark .pricing-card.featured { background: var(--plum-bg); border-color: transparent; }
+html.dark .mode-btn.active { background: var(--plum-bg); border-color: var(--plum-bg); color: rgba(250,247,242,.9); }
+html.dark .kit-btn-download { background: var(--plum-bg); }
 
 /* Authenticated page cards (journal entries, todo items, letter cards, etc.) */
 html.dark .entry-card,
@@ -252,6 +272,124 @@ html.dark .convo-card {
 }
 html.dark .entry-card:hover,
 html.dark .letter-card:hover { border-color: rgba(255,255,255,.15); }
+
+/* ── Dashboard ── */
+html.dark .qa-card { border-color: rgba(255,255,255,.07); }
+html.dark .qa-card:hover { border-color: rgba(255,255,255,.14); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+html.dark .qa-icon { background: rgba(255,255,255,.07); }
+html.dark .qa-card.featured .qa-icon { background: rgba(232,112,90,.15); }
+html.dark .prompt-card { border-color: rgba(255,255,255,.07); }
+html.dark .prompt-input { background: var(--warm-white); border-color: rgba(255,255,255,.08); }
+html.dark .widget { border-color: rgba(255,255,255,.07); }
+html.dark .widget-title { color: var(--plum); }
+html.dark .convo-item { border-bottom-color: rgba(255,255,255,.06); }
+html.dark .profile-banner { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.07); }
+html.dark .profile-banner-name { color: var(--plum); }
+
+/* ── Kit / pack product pages ── */
+html.dark .kit-item { background: var(--cream); border-color: rgba(255,255,255,.07); }
+html.dark .kit-sample { background: var(--cream); border-color: rgba(255,255,255,.07); }
+html.dark .kit-buy-box { background: rgba(232,112,90,.05); border-color: rgba(232,112,90,.18); }
+html.dark .kit-title,html.dark .kit-tagline { color: var(--plum); }
+html.dark .track { background: var(--cream); border-color: rgba(255,255,255,.07); }
+html.dark .track:hover { border-color: rgba(255,255,255,.14); }
+html.dark .kit-price-block .kit-price,html.dark .price { color: var(--plum); }
+
+/* ── Upgrade / store page ── */
+html.dark .pricing-card { border-color: rgba(255,255,255,.08); }
+html.dark .pricing-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,.3); }
+html.dark .pricing-card.featured { background: var(--plum); border-color: transparent; }
+html.dark .price-amount { color: var(--plum); }
+html.dark .product-card { border-color: rgba(255,255,255,.07); }
+html.dark .product-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+html.dark .pack-card { border-color: rgba(255,255,255,.07); }
+html.dark .pack-card:hover { border-color: rgba(255,255,255,.14); }
+html.dark .profile-card { border-color: rgba(255,255,255,.07); }
+html.dark .profile-card-link { border-color: rgba(255,255,255,.12); color: var(--text-soft); }
+html.dark .profile-card-link:hover { border-color: var(--plum); color: var(--plum); }
+html.dark .btn-buy { border-color: rgba(255,255,255,.12); color: var(--text-soft); }
+html.dark .btn-buy:hover { border-color: var(--coral); color: var(--coral); }
+html.dark .coupon-input { border-color: rgba(255,255,255,.12); }
+html.dark .coupon-apply { background: var(--plum); }
+
+/* ── Resets page ── */
+html.dark .rc-category.mind { background: rgba(99,122,180,.15); color: #8a9fd8; }
+html.dark .rc-category.exercise { background: rgba(123,174,142,.15); color: #6abd8e; }
+
+/* ── Profile page ── */
+html.dark .sub-status-badge.active { background: rgba(123,174,142,.12); color: #6abd8e; border-color: rgba(123,174,142,.25); }
+html.dark .purchase-item-tag { background: rgba(123,174,142,.1); color: #6abd8e; }
+
+/* ── Nav bar on public pages (quiz, contact, upgrade) ── */
+html.dark nav { background: rgba(13,9,23,.92) !important; border-bottom-color: rgba(255,255,255,.07) !important; }
+html.dark .nav-logo { color: var(--plum); }
+
+/* ── Quiz page ── */
+html.dark .social-overlay-card { background: var(--cream); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+html.dark .social-cancel { border-color: rgba(255,255,255,.12); color: var(--text-soft); }
+html.dark .social-btn { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); color: var(--text); }
+html.dark .social-btn:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); }
+html.dark .auth-card { background: rgba(255,255,255,.05); border-color: rgba(196,181,232,.15); box-shadow: 0 8px 40px rgba(0,0,0,.4); }
+html.dark .auth-tab.active { background: rgba(255,255,255,.08); }
+html.dark .auth-tabs { border-bottom-color: rgba(255,255,255,.07); }
+html.dark .opt { background: rgba(255,255,255,.04); border-color: rgba(196,181,232,.2); }
+html.dark .opt:hover { background: rgba(255,255,255,.08); border-color: rgba(196,181,232,.4); }
+html.dark .opt.selected { background: rgba(224,123,106,.08); }
+html.dark .orb-1 { opacity: .06; }
+html.dark .orb-2 { opacity: .06; }
+
+/* ── Contact page ── */
+html.dark .field-input,
+html.dark .field-select,
+html.dark .field-textarea { background: var(--cream); border-color: rgba(255,255,255,.1); color: var(--text); }
+html.dark .field-input::placeholder,
+html.dark .field-textarea::placeholder { color: var(--muted); }
+
+/* ── Conversation page ── */
+html.dark .msg-ai .bubble { border-color: rgba(255,255,255,.07); }
+html.dark .ts-btn-no { border-color: rgba(255,255,255,.12); }
+html.dark .typing-bubble { border-color: rgba(255,255,255,.07); }
+html.dark .sidebar-tool { border-color: rgba(255,255,255,.07); }
+html.dark .sidebar-tool:hover { border-color: rgba(255,255,255,.14); }
+html.dark .input-area { border-top-color: rgba(255,255,255,.07); }
+html.dark .chat-input { border-color: rgba(255,255,255,.1); }
+html.dark .safety-card-inner { background: rgba(255,255,255,.03); border-color: rgba(255,255,255,.1); }
+html.dark .safety-link-secondary { border-color: rgba(255,255,255,.12); }
+
+/* ── Profile page ── */
+html.dark .profile-hero { border-color: rgba(255,255,255,.07); }
+html.dark .profile-hero-type.free { background: rgba(255,255,255,.07); }
+html.dark .sub-card { border-color: rgba(255,255,255,.07); }
+html.dark .sub-status-badge.free { background: rgba(255,255,255,.07); color: var(--muted); }
+html.dark .sub-detail-item { border-color: rgba(255,255,255,.06); }
+html.dark .btn-secondary { border-color: rgba(255,255,255,.12); }
+html.dark .toolkit-library-card { border-color: rgba(255,255,255,.07); }
+html.dark .toolkit-library-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+html.dark .tl-tag { background: rgba(255,255,255,.07); }
+html.dark .tl-btn-dl { border-color: rgba(255,255,255,.12); }
+html.dark .toolkits-empty,html.dark .purchase-empty { border-color: rgba(255,255,255,.1); }
+html.dark .purchase-item { border-color: rgba(255,255,255,.07); }
+html.dark .usage-item { border-color: rgba(255,255,255,.07); }
+html.dark .usage-bar { background: rgba(255,255,255,.08); }
+
+/* ── Toolkits page ── */
+html.dark .toolkit-card { border-color: rgba(255,255,255,.07); }
+html.dark .kit-header { border-bottom-color: rgba(255,255,255,.06); }
+html.dark .kit-tabs-bar { border-bottom-color: rgba(255,255,255,.06); }
+html.dark .kit-tag { background: rgba(255,255,255,.07); }
+html.dark .kit-btn-save { border-color: rgba(255,255,255,.12); }
+
+/* ── To-do page ── */
+html.dark .col-header { border-bottom-color: rgba(255,255,255,.07); }
+html.dark .col-count { color: rgba(255,255,255,.25); }
+html.dark .add-input { border-color: rgba(255,255,255,.1); }
+html.dark .task { border-color: rgba(255,255,255,.07); }
+html.dark .task-check { border-color: rgba(255,255,255,.18); }
+html.dark .task-archive { color: rgba(255,255,255,.2); }
+html.dark .empty-state { border-color: rgba(255,255,255,.1); }
+
+/* ── Letters page ── */
+html.dark .recipients-panel { border-color: rgba(255,255,255,.07); }
 
 @keyframes fadeUp   { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
 @keyframes fadeDown { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }

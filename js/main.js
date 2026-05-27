@@ -73,10 +73,7 @@ function applyTheme(u, sidebarEl) {
   var root=document.documentElement;
   var isDark = root.classList.contains('dark');
 
-  // Sidebar and accent colours are the same in both modes
-  root.style.setProperty('--plum',        rgbStr.apply(null,dp));
-  root.style.setProperty('--plum-mid',    rgbStr.apply(null,dpm));
-  root.style.setProperty('--plum-light',  rgbStr.apply(null,dpl));
+  // Accent colours are the same in both modes
   root.style.setProperty('--coral',       rgbStr.apply(null,acc));
   root.style.setProperty('--coral-hover', rgbStr.apply(null,darken(acc,.85)));
 
@@ -89,8 +86,19 @@ function applyTheme(u, sidebarEl) {
     // Muted and text-soft shift to readable light tones
     root.style.setProperty('--muted',      rgbStr.apply(null,lighten(dp,.52)));
     root.style.setProperty('--text-soft',  rgbStr.apply(null,lighten(dp,.60)));
+    // --plum is used for text/headings in dark mode, so it must be LIGHT
+    // The sidebar gets its colour directly via sidebarEl.style.background (dp)
+    root.style.setProperty('--plum',       rgbStr.apply(null,lighten(p,.55)));
+    root.style.setProperty('--plum-mid',   rgbStr.apply(null,lighten(p,.45)));
+    root.style.setProperty('--plum-light', rgbStr.apply(null,lighten(p,.35)));
+    // --plum-bg stays dark — used for buttons/cards that need a dark accent bg
+    root.style.setProperty('--plum-bg',    rgbStr.apply(null,dp));
     document.body.style.background = rgbStr.apply(null,darkBg);
   } else {
+    // Light mode: sidebar/plum colours are dark (good contrast on light backgrounds)
+    root.style.setProperty('--plum',        rgbStr.apply(null,dp));
+    root.style.setProperty('--plum-mid',    rgbStr.apply(null,dpm));
+    root.style.setProperty('--plum-light',  rgbStr.apply(null,dpl));
     root.style.setProperty('--warm-white', rgbStr.apply(null,lighten(p,.92)));
     root.style.setProperty('--cream',      rgbStr.apply(null,lighten(p,.94)));
     root.style.setProperty('--muted',      rgbStr.apply(null,lighten(dp,.45)));
