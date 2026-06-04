@@ -1012,13 +1012,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Handles magic-link callbacks + returning authenticated users.
   // Runs async immediately — auth screen stays visible until we know.
   // ══════════════════════════════════════════════════════
-
-  // Guard so magic-link onAuthStateChange and direct form handlers don't both fire
-  var _sessionHandled = false;
-
   function handleSupabaseSession(session) {
-    if (_sessionHandled) return;
-    _sessionHandled = true;
     var email = session.user ? (session.user.email || '') : '';
     var pendingName = 'Friend';
     try {
@@ -1063,17 +1057,30 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // Page-load session detection — covers three cases:
-  //   1. Returning user with an active session (INITIAL_SESSION fires with session)
-  //   2. Magic-link email confirmation (SIGNED_IN fires after SDK processes URL hash)
-  //   3. Form sign-in already called handleSupabaseSession directly — the guard prevents
-  //      double-processing when SIGNED_IN also fires for that flow.
-  if (typeof dbOnAuthChange === 'function') {
+  function _activatePageSession(session) {
+    var authScreen = el('authScreen');
+    if (!authScreen || authScreen.style.display === 'none') return;
+    authScreen.style.transition = 'opacity .3s ease';
+    authScreen.style.opacity = '0';
+    setTimeout(function() {
+      authScreen.style.display = 'none';
+      handleSupabaseSession(session);
+    }, 320);
+  }
+
+  // Magic-link callback: URL contains an auth token that the SDK processes async.
+  // onAuthStateChange fires reliably after the SDK exchanges the token, fixing the
+  // race condition where dbGetSession() would resolve before the SDK was ready.
+  var _hasMagicToken = !!(window.location.hash && window.location.hash.indexOf('access_token=') !== -1);
+  if (_hasMagicToken && typeof dbOnAuthChange === 'function') {
     dbOnAuthChange(function(event, session) {
-      if ((event === 'INITIAL_SESSION' || event === 'SIGNED_IN') && session) {
-        handleSupabaseSession(session);
-      }
+      if (event === 'SIGNED_IN' && session) _activatePageSession(session);
     });
+  } else if (typeof dbGetSession === 'function') {
+    // Returning user with an active session — no URL token, just check storage.
+    dbGetSession().then(function(res) {
+      if (res.data && res.data.session) _activatePageSession(res.data.session);
+    }).catch(function(err) { console.warn('[quiz] session check failed:', err); });
   }
 
   // ══════════════════════════════════════════════════════
