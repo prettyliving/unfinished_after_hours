@@ -1063,33 +1063,17 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // Check for active session on every page load (handles magic-link redirect + returning users).
-  // onAuthStateChange fires reliably after the SDK processes the URL token, fixing the race
-  // condition where dbGetSession() resolves before the SDK has ingested the magic-link hash.
-  function _activateSession(session) {
-    if (_sessionHandled) return;
-    var authScreen = el('authScreen');
-    if (!authScreen || authScreen.style.display === 'none') return;
-    authScreen.style.transition = 'opacity .3s ease';
-    authScreen.style.opacity = '0';
-    setTimeout(function() {
-      authScreen.style.display = 'none';
-      handleSupabaseSession(session);
-    }, 320);
-  }
-
+  // Page-load session detection — covers three cases:
+  //   1. Returning user with an active session (INITIAL_SESSION fires with session)
+  //   2. Magic-link email confirmation (SIGNED_IN fires after SDK processes URL hash)
+  //   3. Form sign-in already called handleSupabaseSession directly — the guard prevents
+  //      double-processing when SIGNED_IN also fires for that flow.
   if (typeof dbOnAuthChange === 'function') {
     dbOnAuthChange(function(event, session) {
-      if (event === 'SIGNED_IN' && session) _activateSession(session);
+      if ((event === 'INITIAL_SESSION' || event === 'SIGNED_IN') && session) {
+        handleSupabaseSession(session);
+      }
     });
-  }
-
-  // Also run a one-shot getSession in case the SIGNED_IN event already fired before
-  // our listener was registered (e.g. the SDK initialised synchronously).
-  if (typeof dbGetSession === 'function') {
-    dbGetSession().then(function(res) {
-      if (res.data && res.data.session) _activateSession(res.data.session);
-    }).catch(function(err) { console.warn('[quiz] session check failed:', err); });
   }
 
   // ══════════════════════════════════════════════════════
