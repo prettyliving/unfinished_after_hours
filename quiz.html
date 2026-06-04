@@ -626,6 +626,10 @@
           <div class="rg-icon">&#9678;</div>
           <div><div class="rg-option-title">Quick check-in</div><div class="rg-option-desc">3 questions, 60 seconds — update what we show you today</div></div>
         </button>
+        <button class="rg-option" id="rg-dashboard-btn">
+          <div class="rg-icon">&#8594;</div>
+          <div><div class="rg-option-title">Go to my space</div><div class="rg-option-desc">Jump straight to your dashboard</div></div>
+        </button>
         <button class="rg-option" id="rg-fullquiz-btn">
           <div class="rg-icon">&#8635;</div>
           <div><div class="rg-option-title">Retake the full quiz</div><div class="rg-option-desc">Reset your profile if something has shifted</div></div>
@@ -1008,7 +1012,13 @@ document.addEventListener('DOMContentLoaded', function() {
   // Handles magic-link callbacks + returning authenticated users.
   // Runs async immediately — auth screen stays visible until we know.
   // ══════════════════════════════════════════════════════
+
+  // Guard so magic-link onAuthStateChange and direct form handlers don't both fire
+  var _sessionHandled = false;
+
   function handleSupabaseSession(session) {
+    if (_sessionHandled) return;
+    _sessionHandled = true;
     var email = session.user ? (session.user.email || '') : '';
     var pendingName = 'Friend';
     try {
@@ -1053,18 +1063,32 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // Check for active session on every page load (handles magic-link redirect + returning users)
+  // Check for active session on every page load (handles magic-link redirect + returning users).
+  // onAuthStateChange fires reliably after the SDK processes the URL token, fixing the race
+  // condition where dbGetSession() resolves before the SDK has ingested the magic-link hash.
+  function _activateSession(session) {
+    if (_sessionHandled) return;
+    var authScreen = el('authScreen');
+    if (!authScreen || authScreen.style.display === 'none') return;
+    authScreen.style.transition = 'opacity .3s ease';
+    authScreen.style.opacity = '0';
+    setTimeout(function() {
+      authScreen.style.display = 'none';
+      handleSupabaseSession(session);
+    }, 320);
+  }
+
+  if (typeof dbOnAuthChange === 'function') {
+    dbOnAuthChange(function(event, session) {
+      if (event === 'SIGNED_IN' && session) _activateSession(session);
+    });
+  }
+
+  // Also run a one-shot getSession in case the SIGNED_IN event already fired before
+  // our listener was registered (e.g. the SDK initialised synchronously).
   if (typeof dbGetSession === 'function') {
     dbGetSession().then(function(res) {
-      if (res.data && res.data.session) {
-        var authScreen = el('authScreen');
-        authScreen.style.transition = 'opacity .3s ease';
-        authScreen.style.opacity = '0';
-        setTimeout(function() {
-          authScreen.style.display = 'none';
-          handleSupabaseSession(res.data.session);
-        }, 320);
-      }
+      if (res.data && res.data.session) _activateSession(res.data.session);
     }).catch(function(err) { console.warn('[quiz] session check failed:', err); });
   }
 
@@ -1369,8 +1393,9 @@ document.addEventListener('DOMContentLoaded', function() {
     switchTab('signin');
   }
 
-  el('rg-checkin-btn').addEventListener('click',  function() { launchCheckin(); });
-  el('rg-fullquiz-btn').addEventListener('click', function() { launchOnboarding(); });
+  el('rg-checkin-btn').addEventListener('click',   function() { launchCheckin(); });
+  el('rg-dashboard-btn').addEventListener('click', function() { window.location.href = _nextParam || 'dashboard.html'; });
+  el('rg-fullquiz-btn').addEventListener('click',  function() { launchOnboarding(); });
   el('rg-signout-btn').addEventListener('click',  signOut);
 
   // ══════════════════════════════════════════════════════
