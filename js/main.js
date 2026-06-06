@@ -202,9 +202,8 @@ function initSidebar() {
     dm.title = _isDark ? 'Switch to light mode' : 'Switch to dark mode';
     var _lbl = dm.querySelector('.dark-toggle-label');
     if (_lbl) _lbl.textContent = _isDark ? '☀︎' : '☽';
-    dm.addEventListener('click', function() {
-      if (typeof toggleDarkMode === 'function') toggleDarkMode();
-    });
+    /* onclick="toggleDarkMode()" is already on the button element in every page's HTML;
+       adding a second listener here would fire it twice and cancel itself out. */
   }
 
   // Show email verification banner if email not yet confirmed
