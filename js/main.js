@@ -178,7 +178,7 @@ function initSidebar() {
         // gate if Supabase has no profile row (e.g. pre-migration accounts).
       } catch(e) {}
       if (typeof dbSignOut === 'function') dbSignOut().catch(function(){});
-      window.location.href = 'index.html';
+      window.location.href = '/';
     });
   }
   // Show upgrade link for free users
@@ -285,7 +285,7 @@ function requirePlus(bannerId) {
 function requireAuth() {
   var u = getUser();
   if (!u || !u.name) {
-    window.location.href = 'quiz.html';
+    window.location.href = '/Users_veiw/quiz.html';
     return false;
   }
   return true;

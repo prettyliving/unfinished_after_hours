@@ -547,7 +547,7 @@
 
   </style>
   <!-- Dark mode — run before paint to prevent flash -->
-  <script src="js/dark-mode.js"></script>
+  <script src="/js/dark-mode.js"></script>
 </head>
 <body>
 
@@ -664,7 +664,7 @@
 </div>
 
 <nav>
-  <a class="nav-logo" href="index.html">Unfinished, <em>After Hours</em></a>
+  <a class="nav-logo" href="/">Unfinished, <em>After Hours</em></a>
 </nav>
 
 <div class="quiz-shell" id="quizShell" style="display:none;">
@@ -995,7 +995,7 @@
 </div><!-- /checkinShell -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/db.js"></script>
+<script src="/js/db.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 
@@ -1385,7 +1385,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   el('rg-checkin-btn').addEventListener('click',   function() { launchCheckin(); });
-  el('rg-dashboard-btn').addEventListener('click', function() { window.location.href = _nextParam || 'dashboard.html'; });
+  el('rg-dashboard-btn').addEventListener('click', function() { window.location.href = _nextParam ||  '/Users_veiw/dashboard.html'; });
   el('rg-fullquiz-btn').addEventListener('click',  function() { launchOnboarding(); });
   el('rg-signout-btn').addEventListener('click',  signOut);
 
@@ -1597,13 +1597,13 @@ document.addEventListener('DOMContentLoaded', function() {
     try {
       var p = new URLSearchParams(window.location.search).get('next');
       if (p === 'conversation') return 'conversation.html';
-      if (p === 'browse')       return 'dashboard.html';
+      if (p === 'browse')       return  '/Users_veiw/dashboard.html';
     } catch(e) {}
     return null;
   })();
 
   el('go-to-dashboard-btn').addEventListener('click', function() {
-    window.location.href = _nextParam || 'dashboard.html';
+    window.location.href = _nextParam ||  '/Users_veiw/dashboard.html';
   });
 
   // ══════════════════════════════════════════════════════
@@ -1673,7 +1673,7 @@ document.addEventListener('DOMContentLoaded', function() {
     letters: { heading:"There's space to let it out.", desc:'Private, never shared. Sometimes things just need somewhere to go.', focus:'Your dashboard will highlight: <strong>Journal & Letters.</strong>', href:'letters.html' }
   };
 
-  var ciDestHref = 'dashboard.html';
+  var ciDestHref =  '/Users_veiw/dashboard.html';
 
   window.showCheckinResult = function() {
     var intent  = ciAnswers['3'] || 'convo';

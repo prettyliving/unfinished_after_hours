@@ -37,7 +37,7 @@ async function dbSendMagicLink(email) {
     email: email.toLowerCase().trim(),
     options: {
       shouldCreateUser: true,
-      emailRedirectTo: host + '/quiz.html'
+      emailRedirectTo: host + '/Users_veiw/quiz.html'
     }
   });
 }

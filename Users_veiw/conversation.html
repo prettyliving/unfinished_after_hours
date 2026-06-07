@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Have a Conversation — Unfinished, After Hours</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="/css/base.css" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
@@ -89,13 +89,13 @@
     .safety-dismiss{background:none;border:none;cursor:pointer;font-size:.75rem;color:var(--muted);font-family:'DM Sans',sans-serif;text-decoration:underline}
   </style>
   <!-- Dark mode — run before paint to prevent flash -->
-  <script src="js/dark-mode.js"></script>
+  <script src="/js/dark-mode.js"></script>
 </head>
 <body>
 
 <div class="app-layout">
   <aside id="sidebar">
-    <a class="aside-logo" href="index.html">Unfinished,<br>After Hours</a>
+    <a class="aside-logo" href="/">Unfinished,<br>After Hours</a>
     <div class="nav-section">
       <div class="nav-section-label">Main</div>
       <a class="nav-link" href="dashboard.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
@@ -108,12 +108,12 @@
       <a class="nav-link" href="todo.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Soft To-Do</a>
       <a class="nav-link" href="journal.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Journal Space</a>
       <a class="nav-link" href="letters.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Unsent Letters</a>
-      <a class="nav-link" id="toolkits-nav-link" href="toolkits.html">
+      <a class="nav-link" id="toolkits-nav-link" href="/buying/toolkits.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Toolkits</a>
     </div>
     <div class="nav-section">
       <div class="nav-section-label">Account</div>
-      <a class="nav-link upgrade-link" id="upgrade-nav-link" href="upgrade.html">
+      <a class="nav-link upgrade-link" id="upgrade-nav-link" href="/buying/upgrade.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         After Hours+
       </a>
@@ -139,7 +139,7 @@
     <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
       <div id="convo-paywall" style="display:none;margin:1rem 2rem 0;background:rgba(232,112,90,.07);border:1.5px solid rgba(232,112,90,.2);border-radius:14px;padding:1.2rem 1.5rem;display:none;align-items:center;justify-content:space-between;gap:1rem">
         <div style="font-size:.87rem;color:var(--text-soft);font-weight:300">You've used your <strong>3 free conversations</strong> this month. After Hours+ gives you unlimited access.</div>
-        <a href="upgrade.html" style="flex-shrink:0;background:var(--coral);color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:.76rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:.55rem 1.2rem;border-radius:100px;cursor:pointer;text-decoration:none">Unlock →</a>
+        <a href="/buying/upgrade.html" style="flex-shrink:0;background:var(--coral);color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:.76rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:.55rem 1.2rem;border-radius:100px;cursor:pointer;text-decoration:none">Unlock →</a>
       </div>
       <div class="messages" id="messages">
         <div class="msg msg-ai"><div class="bubble">Hi. You wanted to talk this through. There's no agenda here — just space to think out loud. What's sitting heavy right now?</div></div>
@@ -179,9 +179,9 @@
 
 <!-- main.js loaded first so getUser/checkFreeLimit are available -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/db.js"></script>
-<script src="js/main.js"></script>
-<script src="js/stripe.js"></script>
+<script src="/js/db.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/stripe.js"></script>
 
 <script>
 // ============================================================
@@ -191,7 +191,7 @@
 
   // Sidebar init (profile pill, sign out, upgrade link)
   var u = (typeof getUser === 'function') ? getUser() : {};
-  if (!u || !u.name) { window.location.href = 'quiz.html'; return; }
+  if (!u || !u.name) { window.location.href = '/Users_veiw/quiz.html'; return; }
 
   var av = document.getElementById('profile-avatar');
   var pn = document.getElementById('profile-name');
@@ -207,7 +207,7 @@
       localStorage.removeItem('uah_last_email');
       localStorage.removeItem('uah_last_profile');
     } catch (e) {}
-    window.location.href = 'index.html';
+    window.location.href = '/';
   });
 
   var ul = document.getElementById('upgrade-nav-link');
@@ -369,7 +369,7 @@
 })();
 </script>
 
-<script src="js/mobile-nav.js"></script>
+<script src="/js/mobile-nav.js"></script>
 
 <!-- Vercel Analytics + Speed Insights -->
 <script defer src="/_vercel/insights/script.js"></script>

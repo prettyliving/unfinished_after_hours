@@ -6,7 +6,7 @@
   <title>My Profile — Unfinished, After Hours</title>
   <meta name="description" content="View your account, purchases, and subscription status.">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="/css/base.css" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
@@ -222,13 +222,13 @@
     @media(max-width:600px){ .profile-hero{flex-direction:column;text-align:center} .sub-card-header{flex-direction:column} .sub-detail-item:last-child{display:none} }
   </style>
   <!-- Dark mode — run before paint to prevent flash -->
-  <script src="js/dark-mode.js"></script>
+  <script src="/js/dark-mode.js"></script>
 </head>
 <body>
 
 <div class="layout">
   <aside id="sidebar">
-    <a class="aside-logo" href="index.html">Unfinished,<br>After Hours</a>
+    <a class="aside-logo" href="/">Unfinished,<br>After Hours</a>
     <div class="nav-section">
       <div class="nav-section-label">Main</div>
       <a class="nav-link" href="dashboard.html">
@@ -255,12 +255,12 @@
       <a class="nav-link" href="letters.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Unsent Letters
 
-      <a class="nav-link" id="toolkits-nav-link" href="toolkits.html">
+      <a class="nav-link" id="toolkits-nav-link" href="/buying/toolkits.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Toolkits</a>      </a>
     </div>
     <div class="nav-section">
       <div class="nav-section-label">Account</div>
-      <a class="nav-link upgrade-link" id="upgrade-nav-link" href="upgrade.html">
+      <a class="nav-link upgrade-link" id="upgrade-nav-link" href="/buying/upgrade.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         After Hours+
       </a>
@@ -344,7 +344,7 @@
       <div id="purchase-list-wrap">
         <div class="purchase-empty" id="purchase-empty">
           <p>No one-time purchases yet.</p>
-          <a href="upgrade.html" class="btn btn-secondary">Browse kits &amp; add-ons →</a>
+          <a href="/buying/upgrade.html" class="btn btn-secondary">Browse kits &amp; add-ons →</a>
         </div>
         <div class="purchase-list" id="purchase-list" style="display:none"></div>
       </div>
@@ -449,7 +449,7 @@
 
 <script>
   var u = {}; try { u = JSON.parse(sessionStorage.getItem('uah_user')||'{}'); } catch(e) {}
-  if (!u || !u.name) { window.location.href = 'quiz.html'; }
+  if (!u || !u.name) { window.location.href = '/Users_veiw/quiz.html'; }
 
   // ── Theme helpers (inline, same as other pages) ──
   function hexToRgb(hex){ if(!hex)return[160,120,160]; var rgb=hex.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/); if(rgb)return[+rgb[1],+rgb[2],+rgb[3]]; if(hex.length<7)return[160,120,160]; return[parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)]; }
@@ -483,10 +483,10 @@
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/db.js"></script>
-<script src="js/main.js"></script>
-<script src="js/stripe.js"></script>
-<script src="js/mobile-nav.js"></script>
+<script src="/js/db.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/stripe.js"></script>
+<script src="/js/mobile-nav.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   var u = (typeof getUser === 'function') ? getUser() : {};
@@ -498,7 +498,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (pn) pn.textContent = u.name || 'You';
   if (pt) pt.textContent = u.profile || '—';
   var soBtn = document.getElementById('signout-btn');
-  if (soBtn) soBtn.addEventListener('click', function(){ sessionStorage.removeItem('uah_user'); try{ localStorage.removeItem('uah_last_email'); localStorage.removeItem('uah_last_profile'); }catch(e){} window.location.href='index.html'; });
+  if (soBtn) soBtn.addEventListener('click', function(){ sessionStorage.removeItem('uah_user'); try{ localStorage.removeItem('uah_last_email'); localStorage.removeItem('uah_last_profile'); }catch(e){} window.location.href='/'; });
   var ul = document.getElementById('upgrade-nav-link');
   if (ul) ul.style.display = isPlus ? 'none' : 'flex';
 
@@ -568,7 +568,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (subBadge)   subBadge.classList.add('free');
     if (detailPlan) detailPlan.textContent = 'Free';
     if (subActions) subActions.innerHTML =
-      '<a class="btn btn-primary" href="upgrade.html">' +
+      '<a class="btn btn-primary" href="/buying/upgrade.html">' +
         '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>' +
         'Upgrade to After Hours+' +
       '</a>';
@@ -599,7 +599,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!wrap) return;
 
     if (accessible.length === 0) {
-      wrap.innerHTML = '<div class="toolkits-empty"><p>No toolkits in your library yet.</p><a href="toolkits.html" class="btn btn-secondary">Browse Toolkits →</a></div>';
+      wrap.innerHTML = '<div class="toolkits-empty"><p>No toolkits in your library yet.</p><a href="/buying/toolkits.html" class="btn btn-secondary">Browse Toolkits →</a></div>';
     } else {
       var grid = document.createElement('div');
       grid.className = 'toolkits-grid';
@@ -611,7 +611,7 @@ document.addEventListener('DOMContentLoaded', function() {
           '<div class="tl-name">' + k.name + '</div>' +
           '<div class="tl-tags">' + k.tags.map(function(t){ return '<span class="tl-tag">'+t+'</span>'; }).join('') + '</div>' +
           '<div class="tl-actions">' +
-            '<a class="tl-btn tl-btn-open" href="toolkits.html#card-' + k.id + '">Open →</a>' +
+            '<a class="tl-btn tl-btn-open" href="/buying/toolkits.html#card-' + k.id + '">Open →</a>' +
             '<a class="tl-btn tl-btn-dl" href="' + k.file + '" download>' +
               '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>' +
               ' PDF' +

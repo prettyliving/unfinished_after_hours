@@ -5,7 +5,7 @@
   // ── Auth ─────────────────────────────────────────────────────
   var u = getUser();
   if (!u || !u.name) {
-    window.location.href = 'quiz.html';
+    window.location.href = '/Users_veiw/quiz.html';
     return;
   }
 
@@ -119,10 +119,10 @@
   }
 
   function addToolCard(low) {
-    var href = 'resets.html', name = '"You Don\'t Need to Earn Rest"';
-    if (low.indexOf('journal') !== -1)     { href = 'journal.html';  name = 'your journal'; }
-    else if (low.indexOf('unsent') !== -1) { href = 'letters.html'; name = 'Unsent Letters'; }
-    else if (low.indexOf('to-do') !== -1)  { href = 'todo.html';    name = 'Soft To-Do'; }
+    var href = '/Users_veiw/resets.html', name = '"You Don\'t Need to Earn Rest"';
+    if (low.indexOf('journal') !== -1)     { href = '/Users_veiw/journal.html';  name = 'your journal'; }
+    else if (low.indexOf('unsent') !== -1) { href = '/Users_veiw/letters.html'; name = 'Unsent Letters'; }
+    else if (low.indexOf('to-do') !== -1)  { href = '/Users_veiw/todo.html';    name = 'Soft To-Do'; }
     var w = document.createElement('div'); w.className = 'tool-suggest';
     var i = document.createElement('div'); i.className = 'tool-suggest-inner';
     i.innerHTML = '<span class="tool-suggest-text">There\'s a space called <strong>' + name + '</strong> that might fit right now.</span>' +

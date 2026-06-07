@@ -6,10 +6,10 @@
   <title>Toolkits — Unfinished, After Hours</title>
   <meta name="description" content="Your digital toolkits. Read inline or download. Built for burnout, deadlines, and the flat days.">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="/css/base.css" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <script src="js/mobile-nav.js"></script>
+  <script src="/js/mobile-nav.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'DM Sans', sans-serif; background: var(--warm-white); color: var(--text); min-height: 100vh; }
@@ -216,30 +216,30 @@
     @media (max-width: 640px) { .kit-header { flex-direction: column; } .kit-actions { flex-direction: row; align-self: stretch; } .prompts-grid { grid-template-columns: 1fr; } .kit-tab { padding: .75rem .8rem; } }
   </style>
   <!-- Dark mode — run before paint to prevent flash -->
-  <script src="js/dark-mode.js"></script>
+  <script src="/js/dark-mode.js"></script>
 </head>
 <body>
 <div class="app-layout">
   <aside id="sidebar">
-    <a class="aside-logo" href="index.html">Unfinished,<br>After Hours</a>
+    <a class="aside-logo" href="/">Unfinished,<br>After Hours</a>
     <div class="nav-section">
       <div class="nav-section-label">Main</div>
-      <a class="nav-link" href="dashboard.html">
+      <a class="nav-link" href="/Users_veiw/dashboard.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
-      <a class="nav-link" href="conversation.html">
+      <a class="nav-link" href="/Users_veiw/conversation.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Have a Conversation</a>
-      <a class="nav-link" href="resets.html">
+      <a class="nav-link" href="/Users_veiw/resets.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Resets</a>
-      <a class="nav-link" href="atmosphere.html">
+      <a class="nav-link" href="/Users_veiw/atmosphere.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Atmosphere</a>
     </div>
     <div class="nav-section">
       <div class="nav-section-label">Tools</div>
-      <a class="nav-link" href="todo.html">
+      <a class="nav-link" href="/Users_veiw/todo.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Soft To-Do</a>
-      <a class="nav-link" href="journal.html">
+      <a class="nav-link" href="/Users_veiw/journal.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Journal Space</a>
-      <a class="nav-link" href="letters.html">
+      <a class="nav-link" href="/Users_veiw/letters.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Unsent Letters</a>
       <a class="nav-link active" id="toolkits-nav-link" href="toolkits.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Toolkits</a>
@@ -248,7 +248,7 @@
       <div class="nav-section-label">Account</div>
       <a class="nav-link upgrade-link" id="upgrade-nav-link" href="upgrade.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>After Hours+</a>
-      <a class="nav-link" href="profile.html">
+      <a class="nav-link" href="/Users_veiw/profile.html">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My Profile</a>
     </div>
     <div class="aside-bottom">
@@ -893,8 +893,8 @@
 </div><!-- /app-layout -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/db.js"></script>
-<script src="js/main.js"></script>
+<script src="/js/db.js"></script>
+<script src="/js/main.js"></script>
 <script>
 (function() {
   document.addEventListener('DOMContentLoaded', function() {
@@ -915,7 +915,7 @@
     if (ul) ul.style.display = isPlus ? 'none' : 'flex';
     if (soBtn) soBtn.addEventListener('click', function() {
       sessionStorage.removeItem('uah_user');
-      window.location.href = 'index.html';
+      window.location.href = '/';
     });
 
     /* ── Access check — Plus gets all; individual buyers get specific kits ── */

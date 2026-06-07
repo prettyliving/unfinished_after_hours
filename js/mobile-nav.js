@@ -12,25 +12,25 @@
 
   var NAV_ITEMS = [
     {
-      href: 'dashboard.html',
+      href: '/Users_veiw/dashboard.html',
       label: 'Home',
       match: 'dashboard',
       icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>'
     },
     {
-      href: 'conversation.html',
+      href: '/Users_veiw/conversation.html',
       label: 'Talk',
       match: 'conversation',
       icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
     },
     {
-      href: 'resets.html',
+      href: '/Users_veiw/resets.html',
       label: 'Resets',
       match: 'resets',
       icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>'
     },
     {
-      href: 'journal.html',
+      href: '/Users_veiw/journal.html',
       label: 'Journal',
       match: 'journal',
       icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>'
@@ -44,9 +44,9 @@
   ];
 
   var MORE_ITEMS = [
-    { href: 'todo.html',    label: 'Soft To-Do',     icon: '✓' },
-    { href: 'letters.html', label: 'Unsent Letters',  icon: '✉' },
-    { href: 'upgrade.html', label: 'After Hours+',    icon: '✦' },
+    { href: '/Users_veiw/todo.html',    label: 'Soft To-Do',     icon: '✓' },
+    { href: '/Users_veiw/letters.html', label: 'Unsent Letters',  icon: '✉' },
+    { href: '/buying/upgrade.html', label: 'After Hours+',    icon: '✦' },
   ];
 
   function getCurrentPage() {
@@ -229,7 +229,7 @@
           localStorage.removeItem('uah_last_email');
           localStorage.removeItem('uah_last_profile');
         } catch (e) {}
-        window.location.href = 'index.html';
+        window.location.href = '/';
       });
     }
   }
