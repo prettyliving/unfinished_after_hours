@@ -218,15 +218,7 @@
 
   // System prompt
   var profile = u.profile || '';
-  var profileNote = profile ? (' User profile: "' + profile + '".') : '';
-  var SYSTEM =
-    'You are the conversational guide inside "Unfinished, After Hours," a burnout support platform.' +
-    ' Help people unpack feelings — not fix them. Reflect, ask, sit with them.' +
-    ' Keep responses to 2–4 sentences. Always end with exactly one question.' +
-    ' Validate first, then explore gently. Mirror their exact words back.' +
-    ' No advice, no lists, no headers, no affirmations, no silver linings.' +
-    ' If they mention self-harm or crisis: warmth first, then share 988 and Crisis Text Line (text HOME to 741741).' +
-    ' Tone: honest, warm, unhurried.' + profileNote;
+  // The guide's instructions now live on the server (api/chat.js).
 
   // State
   var history = [{ role: 'assistant', content: "Hi. You wanted to talk this through. There\u2019s no agenda here \u2014 just space to think out loud. What\u2019s sitting heavy right now?" }];
@@ -281,15 +273,13 @@
     setTyping(true);
     scroll();
 
-    fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 1000,
-        system: SYSTEM,
-        messages: history
-      })
+    dbGetSession().then(function (s) {
+      var token = (s && s.data && s.data.session) ? s.data.session.access_token : '';
+      return fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ messages: history, profile: profile })
+      });
     })
     .then(function (r) {
       return r.json().then(function (d) {
